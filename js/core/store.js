@@ -246,3 +246,55 @@ export async function migrateLegacy({ localStorage: ls, courseLoader, manifest, 
 }
 
 function clamp(x, a, b) { return Math.min(b, Math.max(a, x)) }
+
+// Completed lines from the old site (DATA_SCHEMA §5, "Completed lines"): a legacy result with clean > 0 on a line that still exists
+// and is verified becomes a done line. Runs once (meta/doneBackfill), reads naqla.v1 / fried46-v1 or, if they are gone,
+// the copy in naqla.legacy-backup. Loads a course file only when that course has such a result. Never throws.
+export async function backfillDoneLines({ localStorage: ls, courseLoader, manifest, store: st = store, now = new Date() } = {}) {
+  try {
+    await st.ready
+    if (await st.get('meta', 'doneBackfill')) return { marked: 0, already: true }
+    const parse = r => { try { return r == null ? null : JSON.parse(r) } catch { return null } }
+    let bk = null
+    try { bk = parse(ls?.getItem('naqla.legacy-backup')) } catch { bk = null }
+    const live = k => { try { return ls?.getItem(k) ?? null } catch { return null } }
+    const v1 = parse(live('naqla.v1') ?? bk?.['naqla.v1'])
+    const f46 = parse(live('fried46-v1') ?? bk?.['fried46-v1'])
+    const nowIso = new Date(now).toISOString()
+    const results = { ...(v1?.results || {}) }
+    if (f46 && typeof f46 === 'object') {
+      for (const [i, v] of Object.entries(f46)) { const key = '0-' + i; if (!(key in results)) results[key] = { clean: v?.clean || 0, wrong: v?.wrong || 0 } }
+    }
+    manifest ||= courseLoader?.manifest
+    const byCourse = new Map()
+    for (const [key, r] of Object.entries(results)) {
+      if (!r || !(r.clean > 0)) continue
+      const ci = Number(key.split('-')[0])
+      if (!byCourse.has(ci)) byCourse.set(ci, [])
+      byCourse.get(ci).push([key, r])
+    }
+    let marked = 0, failed = false
+    if (byCourse.size) {
+      const rec = (await st.get('meta', 'doneLines')) || { id: 'doneLines', lines: {} }
+      rec.id = 'doneLines'; rec.lines ||= {}
+      for (const [ci, rows] of byCourse) {
+        const mc = manifest?.courses?.find(c => c.legacy === ci)
+        if (!mc) continue
+        let course = null
+        try { course = await courseLoader(mc.slug) } catch { course = null }
+        if (!course?.lines) { failed = true; continue }
+        for (const [key, r] of rows) {
+          const line = course.lines.find(l => l.legacy === key)
+          if (!line || line.status !== 'verified' || rec.lines[line.id]) continue
+          const t = r.last == null || r.last === '' ? NaN : +new Date(r.last)
+          const iso = Number.isFinite(t) ? new Date(t).toISOString() : nowIso
+          rec.lines[line.id] = { slug: course.slug || mc.slug, at: iso, last: iso, clean: Math.max(1, Math.round(r.clean)) }
+          marked++
+        }
+      }
+      if (marked) await st.put('meta', 'doneLines', rec)
+    }
+    if (!failed) await st.put('meta', 'doneBackfill', { at: nowIso, marked, v: 1 })
+    return { marked }
+  } catch { return { marked: 0, error: true } }
+}

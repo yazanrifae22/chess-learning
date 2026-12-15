@@ -52,6 +52,7 @@ class Lesson {
     const pick = (mod, fn) => (mod?.[fn] ? mod : mod?.default?.[fn] ? mod.default : null)
     Object.assign(this, { m, c, M: pick(M, 'record') || pick(M, 'lineMastery'), coach: pick(coach, 'explain'), overlays: pick(overlays, 'threatMarks'), store: store?.store || pick(store, 'get'), trapSet })
     try { await this.store?.ready; this.band = this.store?.settings?.band || 1400 } catch { /* no store */ }
+    this.done = await this.loadDone()
     this.st = null
     loadStats(slug).then(st => { this.st = st; if (this.mode === 'learn') this.renderStats() })
     this.build()
@@ -59,6 +60,20 @@ class Lesson {
     this.focusBoard()
     document.addEventListener('keydown', this.onKey)
     document.addEventListener('keydown', this.onEsc)
+  }
+
+  // ---- completed lines (meta/doneLines) ---------------------------------------------------------------
+  async loadDone () { try { return (await this.M?.doneLines?.()) || {} } catch { return {} } }
+  doneHere () { return Object.values(this.done || {}).filter(e => e && e.slug === this.c.slug).length }
+  /** ✓ prefix on done lines + the «المكتملة: X من N» counter; cheap, no rebuild of the select. */
+  renderDone () {
+    const c = this.c; const n = this.doneHere()
+    c.lines.forEach((l, i) => { const o = this.lineSel.querySelector('option[value="' + l.id + '"]'); if (o) o.textContent = this.lineLabel(l, i) })
+    if (this.doneCtr) {
+      this.doneCtr.dataset.done = String(n); this.doneCtr.dataset.total = String(c.lines.length)
+      this.doneCtr.textContent = 'المكتملة: ' + num(n) + ' من ' + num(c.lines.length)
+      this.doneCtr.classList.toggle('on', n > 0)
+    }
   }
 
   /** On phones the selectors sit above a sticky board: start with the board fully in view. */
@@ -105,6 +120,7 @@ class Lesson {
     this.modeSeg = h('div.seg.modes', { role: 'tablist', 'aria-label': 'طريقة الدرس' },
       MODES.map(([k, t, ic]) => h('button', { type: 'button', role: 'tab', dataset: { mode: k }, 'aria-selected': 'false', onclick: () => { if (k !== this.mode) location.hash = href(c.slug, this.line.id, k) } }, icon(ic), t)))
 
+    this.doneCtr = h('span.done-ctr', { title: 'مسارات لعبتها باختبار حفظ بلا ولا غلطة' })
     const bar = h('div.ls-bar',
       h('div.ls-sel',
         h('label.fld', h('span', 'الافتتاح'), this.courseSel),
@@ -114,7 +130,7 @@ class Lesson {
         h('button.iconbtn', { type: 'button', 'aria-label': 'المسار التالي', title: 'المسار التالي', onclick: () => this.stepLine(1) }, icon('left')),
         h('button.iconbtn', { type: 'button', 'aria-label': 'مسار عشوائي', title: 'مسار عشوائي', onclick: () => this.randomLine() }, icon('shuffle')),
         h('button.iconbtn', { type: 'button', 'aria-label': 'بحث في المسارات', title: 'بحث', onclick: () => this.searchLines() }, icon('search')),
-        this.favBtn),
+        this.favBtn, this.doneCtr),
       this.modeSeg)
     this.info = h('div.ls-info')
     this.banner = h('div.ls-banner')
@@ -180,7 +196,7 @@ class Lesson {
     if (ls.length) this.go(ls[Math.floor(Math.random() * ls.length)].id)
   }
 
-  lineLabel (l, i) { return this.mode === 'exam' ? 'مسار رقم ' + num(i + 1) + ' · ' + movesCount(l.moves.length) : l.name }
+  lineLabel (l, i) { return (this.done?.[l.id] ? '✓ ' : '') + (this.mode === 'exam' ? 'مسار رقم ' + num(i + 1) + ' · ' + movesCount(l.moves.length) : l.name) }
 
   renderBar () {
     const c = this.c
@@ -191,6 +207,7 @@ class Lesson {
       this.lineSel.append(h('optgroup', { label: g }, ls.map(([l, i]) => h('option', { value: l.id, selected: l === this.line }, this.lineLabel(l, i)))))
     }
     this.lineSel.value = this.line.id
+    this.renderDone()
     this.modeSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === this.mode)))
     this.isFav().then(on => { this.favBtn.setAttribute('aria-pressed', String(on)); this.favBtn.classList.toggle('on', on); this.favBtn.setAttribute('aria-label', on ? 'شيل من المفضّلة' : 'أضف للمفضّلة') })
   }
@@ -667,10 +684,37 @@ class Lesson {
     this.renderDecision(h('div.fb.miss', h('h4', icon('eye'), 'نقلة المنهج'), h('p', bdi(this.line.moves[this.ply]), ' — العبها على الرقعة لتكمل.')))
   }
 
+  doneNoteEl (n) {
+    const c = this.c
+    if (n.k === 'earned') return h('p.done-note.earned', { role: 'status', dataset: { done: 'earned' } }, icon('check'), 'انضاف المسار للمكتملة — صار عندك ' + num(this.doneHere()) + ' من ' + num(c.lines.length) + ' بهالافتتاح')
+    if (n.k === 'again') return h('p.done-note.again', { role: 'status', dataset: { done: 'again' } }, icon('check'), 'المسار مكتمل من قبل — ثبّتّه مرة تانية (' + num(n.clean) + ' مرات)')
+    if (n.k === 'review') return h('p.done-note.no', { dataset: { done: 'review' } }, 'هالمسار قيد المراجعة — ما بينحسب مع المكتملة.')
+    return h('p.done-note.no', { dataset: { done: 'notclean' } }, 'لينحسب المسار مكتمل لازم كل نقلاتك تكون صح من أول مرة.')
+  }
+
   // ---- end of line -----------------------------------------------------------------------------
   async finish () {
     const l = this.line; const s = this.session; const c = this.c
     this.board.allow(null)
+    // completed lines: only the memory exam, only a verified line, only when every move was right first time
+    let doneNote = null
+    if (this.mode === 'exam') {
+      const tot = l.moves.filter((_, i) => this.isStudent(i)).length
+      const clean = s.firstTry === tot && s.misses === 0 && s.errors === 0 && s.unknown === 0 && s.hints === 0
+      if (l.status !== 'verified') doneNote = { k: 'review' }
+      else if (!clean) doneNote = { k: 'notclean' }
+      else if (s.doneRes) doneNote = s.doneRes
+      else if (!s.doneBusy && this.M?.markLineDone) {
+        s.doneBusy = true
+        try {
+          const r = await this.M.markLineDone(l.id, c.slug)
+          this.done = await this.loadDone()
+          this.renderDone()
+          s.doneRes = doneNote = { k: r.first ? 'earned' : 'again', clean: r.clean }
+        } catch { doneNote = null }
+      } else if (s.doneBusy) return
+      if (this.session !== s) return
+    }
     clear(this.status); clear(this.content)
     const total = l.moves.filter((_, i) => this.isStudent(i)).length
     this.status.append(this.progressBar(l.moves.length, l.moves.length, 'خلص المسار'))
@@ -689,13 +733,15 @@ class Lesson {
           s.branch ? kpi(num(s.branch), 'فروع تانية من المنهج') : null,
           kpi(Math.round((Date.now() - s.t0) / 1000) + ' ث', 'الوقت')))
       void ok
+      if (doneNote) sum.append(this.doneNoteEl(doneNote))
     }
     const i = c.lines.indexOf(l); const next = c.lines[(i + 1) % c.lines.length]
     sum.append(h('div.fb-act',
       h('a.btn.primary', { href: href(c.slug, next.id, this.mode) }, icon('left'), 'المسار التالي'),
       h('button.btn', { type: 'button', onclick: () => this.restart() }, icon('restart'), 'عيد'),
       h('a.btn', { href: '#/train/continue?slug=' + c.slug + '&line=' + l.id }, icon('swords'), 'كمّل اللعب ضد المحرك'),
-      this.mode === 'learn' ? h('a.btn', { href: href(c.slug, l.id, 'guided') }, icon('target'), 'تدرّب عليه') : null))
+      this.mode === 'learn' ? h('a.btn', { href: href(c.slug, l.id, 'guided') }, icon('target'), 'تدرّب عليه') : null,
+      this.mode === 'exam' && this.doneHere() > 0 ? h('a.btn.done-exam', { href: '#/exam?scope=done&slug=' + c.slug }, icon('medal'), 'اختبار من مساراتي المكتملة') : null))
     this.content.append(sum)
     const endBox = h('div.ending')
     this.content.append(endBox)

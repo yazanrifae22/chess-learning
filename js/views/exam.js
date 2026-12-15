@@ -29,20 +29,25 @@ class Exam {
     this.el.append(h('div.loading', 'عم نجهّز الاختبار…'))
     await store.ready
     this.env = await createEnv()
+    this.done = await M.doneLines()
     this.root = h('section.hm-exam')
     clear(this.el); this.el.append(this.root)
     // deep link from a course page: #/exam?slug=<course>&n=<length> preselects that course and length
     const q = this.query, n = parseInt(q.n, 10)
     if (q.slug && this.env.meta(q.slug)) { this.cfg.scope = 'pick'; this.cfg.picked = new Set([q.slug]) }
     if (LENGTHS.includes(n)) this.cfg.length = n
+    // deep link #/exam?scope=done[&slug=<course>]: only the student positions of completed lines (of that course when given)
+    if (q.scope === 'done') { this.cfg.scope = 'done'; this.doneSlug = q.slug && this.env.meta(q.slug) ? q.slug : null; this.cfg.picked = new Set() }
     this.config()
   }
 
   repSlugs () { const r = store.settings.repertoire || {}; return [...(r.w || []), ...(r.b || [])].filter(s => this.env.meta(s)) }
+  doneList () { return Object.entries(this.done || {}).filter(([, e]) => e && e.slug && (!this.doneSlug || e.slug === this.doneSlug) && this.env.meta(e.slug)).map(([id, e]) => ({ id, slug: e.slug })) }
   eligible () { return (this.env.manifest?.courses || []).filter(c => c.verified > 0 || c.traps > 0) }
 
   config () {
     const c = this.cfg; const rep = this.repSlugs()
+    const doneN = this.doneList().length; const doneMode = c.scope === 'done'
     clear(this.root)
     const seg = (items, cur, set, label) => h('div.seg', { role: 'radiogroup', 'aria-label': label },
       items.map(([v, t]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(cur === v), dataset: { v: String(v) }, onclick: () => { set(v); this.config() } }, t)))
@@ -53,15 +58,45 @@ class Exam {
       h('header.page-head', h('div', h('h1', 'اختبار شامل'), h('p.sub', 'أسئلة مخلوطة من المنهج والفخاخ. بدون تلميحات وبدون شرح، ونتيجتك بتنعرض بالآخر — ومقاسة بس، بدون أي تقدير لتصنيفك.'))),
       h('div.hm-card.hm-exam-cfg',
         h('div.hm-field', h('h3', 'شو بدّك تختبر؟'),
-          seg([['rep', 'ريبرتواري' + (rep.length ? ' (' + num(rep.length) + ')' : '')], ['pick', 'اختيار افتتاحيات']], c.scope, v => { c.scope = v }, 'النطاق'),
+          seg([['rep', 'ريبرتواري' + (rep.length ? ' (' + num(rep.length) + ')' : '')], ['pick', 'اختيار افتتاحيات'], ['done', 'مساراتي المكتملة (' + num(doneN) + ')']], c.scope, v => { c.scope = v }, 'النطاق'),
+          doneMode && !doneN ? h('div.hm-done-empty', { dataset: { empty: 'done' } }, h('p', 'لسا ما عندك مسارات مكتملة. خلّص «اختبار حفظ» لمسار بلا ولا غلطة وبينضاف لهون.'), h('a.btn.sm', { href: '#/openings' }, icon('book'), 'الافتتاحيات')) : null,
+          doneMode && doneN ? h('p.small.muted', 'أسئلة استرجاع بس، من مواقفك بالمسارات المكتملة' + (this.doneSlug ? ' بهالافتتاح' : '') + '.') : null,
           c.scope === 'rep' && !rep.length ? h('p.small.muted', 'لسا ما اخترت ريبرتوار — بنستعمل كل الافتتاحيات الموثّقة. بتقدر تختار من الرئيسية.') : null, list),
         h('div.hm-field', h('h3', 'عدد الأسئلة'), seg(LENGTHS.map(n => [n, String(n)]), c.length, v => { c.length = v }, 'عدد الأسئلة')),
         h('div.hm-field', h('h3', 'مؤقّت لكل سؤال (اختياري)'), seg(TIMERS, c.timer, v => { c.timer = v }, 'المؤقّت')),
         h('ul.hm-notes', h('li', 'سؤال واحد = محاولة وحدة. النقلة غير القانونية ما بتنحسب.'), h('li', 'بقسم الاسترجاع المطلوب نقلة المنهج بالضبط (وضع حفظ).'), h('li', 'كل جواب بيتسجّل بتقدّمك، والمراجعات بتنجدول على أساسه.')),
-        h('div.fb-act', h('button.btn.primary.hm-start', { type: 'button', onclick: () => this.run() }, icon('play'), 'ابدأ الاختبار'), h('a.btn', { href: '#/' }, icon('home'), 'الرئيسية'))))
+        h('div.fb-act', h('button.btn.primary.hm-start', { type: 'button', disabled: doneMode && !doneN, onclick: () => this.run() }, icon('play'), 'ابدأ الاختبار'),
+          doneMode && doneN ? h('a.btn.hm-done-full', { href: this.randomDoneHref() }, icon('medal'), 'العب مسار مكتمل كامل') : null,
+          h('a.btn', { href: '#/' }, icon('home'), 'الرئيسية'))))
+  }
+
+  randomDoneHref () {
+    const l = this.doneList(); if (!l.length) return '#/openings'
+    const x = l[Math.floor(Math.random() * l.length)]
+    return '#/lesson/' + x.slug + '/' + x.id + '?mode=exam'
+  }
+
+  // scope «مساراتي المكتملة»: 100% recall, only the student positions of completed lines (deduplicated); quotas ignored
+  async buildDoneQuestions () {
+    const { env } = this; const c = this.cfg
+    const pos = new Map()   // 'pos:<id>' -> slug
+    for (const { id, slug } of this.doneList()) {
+      const co = await env.course(slug); const l = co?.line?.(id) || co?.lines?.find(x => x.id === id)
+      if (!l) continue
+      for (let p = 0; p < l.moves.length; p++) if ((co.color === 'w') === (p % 2 === 0) && !pos.has('pos:' + l.keys[p])) pos.set('pos:' + l.keys[p], slug)
+    }
+    const out = []
+    for (const [id, slug] of shuffle([...pos])) {
+      if (out.length >= c.length) break
+      const spec = await buildSpec(env, id, { prefer: [slug] })
+      if (!spec) continue
+      spec.section = 'recall'; out.push(spec)
+    }
+    return out
   }
 
   async buildQuestions () {
+    if (this.cfg.scope === 'done') return this.buildDoneQuestions()
     const { env } = this; const c = this.cfg
     let slugs = c.scope === 'pick' ? [...c.picked] : this.repSlugs()
     if (!slugs.length) slugs = this.eligible().map(m => m.slug)

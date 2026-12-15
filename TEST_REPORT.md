@@ -12,23 +12,23 @@
 Run everything with `npm test`; `npm test -- --report` rewrites the table below.
 
 <!-- RESULTS:START -->
-Run: 2026-12-15 10:34 UTC · Node v24.13.1 · 14/14 suites passed
+Run: 2026-12-15 13:27 UTC · Node v24.13.1 · 14/14 suites passed
 
 | Suite | Covers | Result | Time | Last summary line |
 |---|---|---|---:|---|
 | `unit-coach.mjs` | Arabic move descriptions, tactical geometry, the 5.exd5 diagonal regression | **PASS** | 12s | 84 passed, 0 failed |
-| `unit-learning.mjs` | scheduler (FSRS-5), mastery ladder, stable ids, legacy migration | **PASS** | 0s | 37/37 passed |
+| `unit-learning.mjs` | scheduler (FSRS-5), mastery ladder, stable ids, legacy migration | **PASS** | 0s | 40/40 passed |
 | `unit-opponent.mjs` | adaptive opponent sampling, rating bands, coverage | **PASS** | 14s | all opponent checks passed |
 | `data-chess.mjs` | independent replay of every line, position, trap and statistic with chess.js | **PASS** | 34s | RESULT: PASS |
 | `data-engine.mjs` | engine metadata, depth, thresholds, perspective, Stockfish spot re-analysis | **PASS** | 40s | RESULT: PASS |
 | `data-tactics.mjs` | independent re-check of data/tactics.json: replay, mate/fork proof per answer, engine fields | **PASS** | 8s | 9053/9053 checks passed |
 | `data-text.mjs` | curated Arabic texts cross-checked against the data they describe | **PASS** | 1s | data-text: 168 traps (168 with curated text), 68 curated course texts — 0 fail, 3 warn |
-| `ui-analysis.mjs` | analysis board, play modes, endings, PGN import | **PASS** | 44s | ALL CHECKS PASSED (engine checks may be SKIPPED, see above) |
-| `ui-core.mjs` | shell, library, lesson (learn / guided / exam), board input, layout at 3 viewports | **PASS** | 20s | ALL CHECKS PASSED |
+| `ui-analysis.mjs` | analysis board, play modes, endings, PGN import | **PASS** | 43s | ALL CHECKS PASSED (engine checks may be SKIPPED, see above) |
+| `ui-core.mjs` | shell, library, lesson (learn / guided / exam), board input, layout at 3 viewports | **PASS** | 67s | ALL CHECKS PASSED |
 | `ui-engine.mjs` | Stockfish WASM worker in real Chrome | **PASS** | 5s | all engine checks passed |
-| `ui-home.mjs` | dashboard, review queue, mixed exam, progress, migration | **PASS** | 79s | ALL CHECKS PASSED |
-| `ui-play.mjs` |  | **PASS** | 111s | ALL CHECKS PASSED |
-| `ui-train.mjs` | training hub, trap modes (hunter, punish, escape, setup, radar) and one-move tactics | **PASS** | 114s | ALL CHECKS PASSED |
+| `ui-home.mjs` | dashboard, review queue, mixed exam, progress, migration | **PASS** | 109s | ALL CHECKS PASSED |
+| `ui-play.mjs` |  | **PASS** | 116s | ALL CHECKS PASSED |
+| `ui-train.mjs` | training hub, trap modes (hunter, punish, escape, setup, radar) and one-move tactics | **PASS** | 118s | ALL CHECKS PASSED |
 | `ui-traps.mjs` | trap encyclopedia, trap lesson, course trap sections | **PASS** | 110s | ALL CHECKS PASSED |
 <!-- RESULTS:END -->
 

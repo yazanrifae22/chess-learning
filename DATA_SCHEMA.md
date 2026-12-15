@@ -219,3 +219,15 @@ create/merge a `pos:` item — `clean>0` → level *recalled* with stability fro
 stored `due`; `finished` only → level *viewed*; `miss` ply → that position gets `lapses:1`, due today.
 `naqla.v1.days` → `day` records (minutes unknown → `null`). Originals are copied to `naqla.legacy-backup` and
 never deleted.
+
+**Completed lines** (kind `meta`, id `doneLines`; `mastery.markLineDone / doneLines / doneCount`):
+```jsonc
+{ "id":"doneLines", "lines": { "<lineId>": { "slug":"fried-liver", "at":"2026-12-15T…", "last":"2026-12-16T…", "clean":2 } } }
+```
+A line is added when it was played in the memory exam (`اختبار حفظ`) with every student move right first time (no hint, no miss,
+no unknown move) and `status === "verified"`; `at` = first time, `last` = latest clean pass, `clean` = number of clean passes.
+Once earned it stays (a later failed attempt does not remove it). It is **not** an `item`: it never appears in due counts, the
+review queue, skills or course progress. Export/import carry it (it is part of `meta`); «صفّر التقدّم» clears it.
+`store.backfillDoneLines` (once, guard `meta/doneBackfill`, called from `boot.js`) turns every legacy result with `clean > 0` on a
+line that still exists and is verified into a done line (dates from the legacy `last`, else now); it reads `naqla.v1` /
+`fried46-v1` or, when those are gone, `naqla.legacy-backup`, and loads a course file only for courses that have such results.

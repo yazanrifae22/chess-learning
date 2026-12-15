@@ -207,3 +207,13 @@
 .hm-depth > div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:10px;background:#1b1b29;border:1px solid var(--line)}
 .hm-depth b{font:800 17px Arial;color:#cdbfff}
 .hm-depth small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* completed lines (progress tile, exam scope, course chip) */
+.hm-done{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.hm-done .kpis{display:flex}.hm-done .kpi{min-width:120px}
+.hm-done p{margin:0;flex:1 1 180px}
+.hm-done-empty{color:#ffd08a;background:#33240f;border:1px solid #6b5a2a;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.hm-done-empty p{margin:0}
+.hm-exam-cfg .hm-start[disabled]{opacity:.45;cursor:not-allowed}
+.hm-exam-cfg .hm-field>.seg{max-width:100%;flex-wrap:wrap}
+.hm-exam-cfg .hm-field>.seg button{flex:1 1 auto;padding:0 8px}

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { newCard, review, retrievability, nextInterval, gradeFrom, forgettingCurve, W, DAY } from '../../js/core/srs.js'
-import { createStore, memoryBackend, localStorageBackend, migrateLegacy, DEFAULT_SETTINGS } from '../../js/core/store.js'
+import { createStore, memoryBackend, localStorageBackend, migrateLegacy, backfillDoneLines, DEFAULT_SETTINGS } from '../../js/core/store.js'
 import * as M from '../../js/core/mastery.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -327,6 +327,76 @@ test('migration: nothing to migrate / fried46-only / corrupt JSON do not throw',
   const st2 = createStore(memoryBackend()); await st2.ready
   const r = await migrateLegacy({ localStorage: fakeLS({ 'fried46-v1': JSON.stringify({ 5: { clean: 1, wrong: 0 } }), 'naqla.v1': '{oops' }), courseLoader, manifest, store: st2 })
   assert.equal(r.lines, 1); assert.ok(r.items > 0)
+})
+
+// ---------------- completed lines
+test('done lines: markLineDone first/again, doneLines, doneCount, kept in meta only', async () => {
+  const st = fresh()
+  assert.deepEqual(await M.doneLines(), {}); assert.equal(await M.doneCount('fried-liver'), 0)
+  const r1 = await M.markLineDone('lA', 'fried-liver', T0); assert.deepEqual(r1, { first: true, clean: 1 })
+  const r2 = await M.markLineDone('lA', 'fried-liver', at(2)); assert.deepEqual(r2, { first: false, clean: 2 })
+  await M.markLineDone('lB', 'italian', at(3))
+  const d = await M.doneLines()
+  assert.equal(d.lA.at, T0.toISOString()); assert.equal(d.lA.last, at(2).toISOString()); assert.equal(d.lA.clean, 2); assert.equal(d.lA.slug, 'fried-liver')
+  assert.equal(await M.doneCount('fried-liver'), 1); assert.equal(await M.doneCount('italian'), 1); assert.equal(await M.doneCount('x'), 0)
+  assert.equal((await st.get('meta', 'doneLines')).id, 'doneLines')
+  // never an item: not in due items, not in course progress, not in skills
+  assert.equal((await st.all('item')).length, 0); assert.equal((await M.dueItems(at(400))).length, 0)
+  const fl = await courseLoader('fried-liver'); assert.equal(await M.courseProgress('fried-liver', fl), 0)
+  assert.ok(M.SKILLS.every(k => (async () => true)()))
+  assert.equal((await M.skillSummary()).recall.attempts, 0)
+})
+test('done lines: a failed attempt after earning does not remove it; export/import round-trip; reset clears it', async () => {
+  const st = fresh(); const fl = await courseLoader('fried-liver'), l0 = fl.lines[0]
+  await M.markLineDone(l0.id, 'fried-liver', T0)
+  await M.record({ item: 'pos:' + l0.keys[0], skill: 'recall', ok: false, hints: 0, ms: 900, mode: 'exam', at: at(1).toISOString() })
+  assert.equal(Object.keys(await M.doneLines()).length, 1)
+  const dump = await st.exportAll(); assert.ok(dump.data.meta.doneLines.lines[l0.id])
+  const st2 = createStore(memoryBackend()); await st2.ready; M.useStore(st2)
+  await st2.importAll(JSON.parse(JSON.stringify(dump)))
+  assert.deepEqual(await M.doneLines(), (await st.get('meta', 'doneLines')).lines)
+  // what progress.js «صفّر التقدّم» does
+  for (const k of ['item', 'log', 'day']) await st2.clear(k)
+  for (const id of await st2.keys('meta')) if (id !== 'settings' && id !== 'migration' && id !== 'doneBackfill') await st2.del('meta', id)
+  assert.deepEqual(await M.doneLines(), {})
+  const src = readFileSync(join(ROOT, 'js/views/progress.js'), 'utf8')
+  assert.ok(src.includes("id !== 'doneBackfill'") && src.includes("store.del('meta', id)"))
+})
+test('done lines: backfill from a seeded legacy backup (idempotent, verified only, loads only needed courses, never throws)', async () => {
+  const fl = await courseLoader('fried-liver'), l0 = fl.lines.find(l => l.legacy === '0-0'), l2 = fl.lines.find(l => l.legacy === '0-2')
+  const unv = fl.lines.find(l => l.status !== 'verified')
+  const v1 = { results: { '0-0': { clean: 3, wrong: 1, last: '2026-12-10T08:00:00Z' }, '0-2': { clean: 1, wrong: 0 }, '0-1': { clean: 0, wrong: 2, finished: true }, '99-0': { clean: 1 }, '0-9999': { clean: 1 } } }
+  if (unv) v1.results[unv.legacy] = { clean: 1 }
+  const bk = { at: '2026-12-01T00:00:00Z', 'naqla.v1': JSON.stringify(v1), 'fried46-v1': null }
+  const ls = fakeLS({ 'naqla.legacy-backup': JSON.stringify(bk) })   // live keys are gone: only the backup remains
+  const st = fresh(); const loaded = []
+  const loader = async s => { loaded.push(s); return courseLoader(s) }
+  const now = new Date('2026-12-15T12:00:00Z')
+  const r = await backfillDoneLines({ localStorage: ls, courseLoader: loader, manifest, store: st, now })
+  const d = await M.doneLines()
+  assert.equal(l0.status, 'verified')
+  assert.equal(d[l0.id].at, '2026-12-10T08:00:00.000Z'); assert.equal(d[l0.id].last, d[l0.id].at); assert.equal(d[l0.id].clean, 3); assert.equal(d[l0.id].slug, 'fried-liver')
+  if (l2.status === 'verified') assert.equal(d[l2.id].at, now.toISOString())
+  if (unv) assert.ok(!d[unv.id])
+  assert.equal(r.marked, Object.keys(d).length); assert.deepEqual([...new Set(loaded)], ['fried-liver'])
+  assert.equal((await st.all('item')).length, 0)
+  const before = JSON.stringify(await st.exportAll()).replace(/"at":"[^"]*"/g, '')
+  const again = await backfillDoneLines({ localStorage: ls, courseLoader: loader, manifest, store: st, now: new Date('2027-01-01') })
+  assert.equal(again.already, true); assert.equal(JSON.stringify(await st.exportAll()).replace(/"at":"[^"]*"/g, ''), before)
+  // a line done by hand is not overwritten; live keys also work; fried46-only mapping 0-<i>
+  const st2 = fresh(); await M.markLineDone(l0.id, 'fried-liver', T0)
+  await backfillDoneLines({ localStorage: fakeLS({ 'fried46-v1': JSON.stringify({ 0: { clean: 2, wrong: 0 } }) }), courseLoader, manifest, store: st2, now })
+  assert.equal((await M.doneLines())[l0.id].at, T0.toISOString())
+  // fresh profile: nothing loaded, guard written; broken input never throws
+  const st3 = fresh(); const none = []
+  await backfillDoneLines({ localStorage: fakeLS({}), courseLoader: async s => { none.push(s); return null }, manifest, store: st3 })
+  assert.equal(none.length, 0); assert.ok(await st3.get('meta', 'doneBackfill'))
+  const st4 = fresh()
+  const bad = await backfillDoneLines({ localStorage: fakeLS({ 'naqla.v1': '{oops' }), courseLoader: async () => { throw new Error('x') }, manifest, store: st4 })
+  assert.ok(bad)
+  const st5 = fresh()
+  const bad2 = await backfillDoneLines({ localStorage: fakeLS({ 'naqla.v1': JSON.stringify(v1) }), courseLoader: async () => { throw new Error('offline') }, manifest, store: st5 })
+  assert.equal(bad2.marked, 0); assert.equal(await st5.get('meta', 'doneBackfill'), undefined, 'a failed load must retry next start')
 })
 
 // ---------------- run

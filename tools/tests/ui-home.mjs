@@ -204,6 +204,36 @@ async function run (vp) {
   check(`${tag} exam report lists every miss with study link`, await page.locator('.hm-misses li').count() === 10 - rep.right && (rep.right === 10 || await page.locator('.hm-misses li a').count() === 10 - rep.right))
   await noOverflow('exam report'); await shot('exam-report')
 
+  // 5b. exam scope «مساراتي المكتملة»: empty state first, then a seeded done line
+  await page.goto(BASE + '#/exam?scope=done'); await page.waitForSelector('.hm-start')
+  check(`${tag} exam done scope: empty message + start disabled`, (await page.locator('.hm-done-empty').innerText()).includes('لسا ما عندك مسارات مكتملة') && await page.locator('.hm-start').isDisabled() && await page.locator('.hm-done-empty a[href="#/openings"]').count() === 1)
+  await noOverflow('exam done empty'); await shot('exam-done-empty')
+  const DL = COURSES['fried-liver'].lines.filter(l => l.status === 'verified').sort((a, b) => a.moves.length - b.moves.length)[0]
+  const doneIds = new Set(DL.moves.map((_, p) => p).filter(p => p % 2 === 0).map(p => 'pos:' + DL.keys[p]))
+  await ev(async a => (await import('/js/core/mastery.js')).markLineDone(a.id, 'fried-liver'), { id: DL.id })
+  await page.goto(BASE + '#/exam?scope=done&slug=fried-liver'); await page.waitForSelector('.hm-start')
+  check(`${tag} exam done scope: option shows the count and is selected`, (await page.locator('.seg [aria-checked=true]').first().innerText()).includes('مساراتي المكتملة (1)') && await page.locator('.hm-start').isEnabled() && await page.locator('.hm-done-full').count() === 1)
+  check(`${tag} exam done scope: «play a whole done line» link`, (await page.locator('.hm-done-full').getAttribute('href')) === `#/lesson/fried-liver/${DL.id}?mode=exam`)
+  await noOverflow('exam done config'); await shot('exam-done-config')
+  await tap('.hm-start')
+  const asked = []
+  for (;;) {
+    await page.waitForSelector('.hm-ex, .hm-report')
+    if (await page.locator('.hm-report').count()) break
+    await page.waitForFunction(() => document.querySelector('.hm-ex .board:not(.locked)') || document.querySelector('.hm-mc'))
+    asked.push(await ev(() => document.querySelector('.hm-ex').dataset.item + '|' + document.querySelector('.hm-ex').dataset.type + '|' + document.querySelector('.hm-prog').dataset.index))
+    const idx = +asked.at(-1).split('|')[2]
+    await tap('.hm-skipbtn')
+    await page.waitForFunction(i => document.querySelector('.hm-prog')?.dataset.index === String(i + 1) || document.querySelector('.hm-report'), idx)
+  }
+  check(`${tag} exam done scope: ${doneIds.size} recall questions, all from the done line`, asked.length === doneIds.size && asked.every(a => a.split('|')[1] === 'pos' && doneIds.has(a.split('|')[0])), asked.join(' ; '))
+  check(`${tag} exam done scope: no duplicate positions`, new Set(asked.map(a => a.split('|')[0])).size === asked.length)
+  await noOverflow('exam done report')
+  const kinds = await ev(async () => { const { store } = await import('/js/core/store.js'); return { items: (await store.all('item')).length, done: Object.keys((await store.get('meta', 'doneLines')).lines).length } })
+  check(`${tag} exam done scope: results recorded through mastery, done line kept`, kinds.items > 0 && kinds.done === 1, JSON.stringify(kinds))
+  await page.goto(BASE + '#/progress'); await page.waitForSelector('[data-card=done]')
+  check(`${tag} progress: tile «مسارات مكتملة» = 1`, (await page.locator('[data-card=done]').getAttribute('data-n')) === '1' && (await page.locator('[data-card=done]').innerText()).includes('مسارات مكتملة'))
+  await noOverflow('progress done tile')
   // 6. progress, export / reset / import
   await page.goto(BASE + '#/progress'); await page.waitForSelector('[data-card=data]')
   await page.waitForFunction(() => [...document.querySelectorAll('.hm-ctbl tbody tr')].some(r => r.dataset.ready))

@@ -258,3 +258,28 @@ export async function courseProgress(slug, courseObj) {
 
 /** Last computed courseProgress per slug ({} when no course was opened yet). Cheap: no course data is loaded. */
 export async function courseProgressCached() { try { return (await S.get('meta', 'cprog')) || {} } catch { return {} } }
+
+/* COMPLETED LINES (meta/doneLines) — { id:'doneLines', lines:{ [lineId]: { slug, at, last, clean } } }.
+ * A line is done once it was played in the memory exam with every move right first time; it stays done forever.
+ * Kept in `meta` on purpose: never an `item`, so it can not show up in due counts, the review queue, skills or course progress. */
+export function markLineDone(lineId, slug, now = new Date()) {
+  return locked(async () => {
+    const iso = new Date(now).toISOString()
+    const rec = (await S.get('meta', 'doneLines')) || { id: 'doneLines', lines: {} }
+    rec.id = 'doneLines'; rec.lines ||= {}
+    const e = rec.lines[lineId]
+    const first = !e
+    if (first) rec.lines[lineId] = { slug, at: iso, last: iso, clean: 1 }
+    else { e.last = iso; e.clean = (e.clean || 0) + 1; if (slug) e.slug = slug }
+    await S.put('meta', 'doneLines', rec)
+    return { first, clean: rec.lines[lineId].clean }
+  })
+}
+
+export async function doneLines() {
+  try { return (await S.get('meta', 'doneLines'))?.lines || {} } catch { return {} }
+}
+
+export async function doneCount(slug) {
+  return Object.values(await doneLines()).filter(e => e && e.slug === slug).length
+}

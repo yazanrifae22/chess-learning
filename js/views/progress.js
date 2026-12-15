@@ -30,16 +30,27 @@ class Progress {
     this.m = m; this.T = T
     this.items = await store.all('item')
     this.days = await store.all('day')
+    this.done = await M.doneLines()
     if (this.dead) return
     const root = h('section.hm-pg')
     clear(this.el); this.el.append(root)
     this.root = root
     const n = this.items.length
     root.append(h('header.page-head', h('div', h('h1', 'تقدّمي'), h('p.sub', n ? num(n) + ' عنصر بتتعلّمه — كل الأرقام من نشاطك الفعلي.' : 'لسا ما بلّشت — بعد أول مراجعة أو تدريب رح تظهر أرقامك هون.'))))
+    root.append(this.doneTile())
     const grid = h('div.hm-grid2')
     root.append(grid)
     grid.append(await this.skillsCard(), this.ladderCard())
     root.append(this.courseCard(), h('div.hm-grid2', this.heatCard(), this.loadCard()), await this.patternsCard(), this.legendCard(), await this.dataCard())
+  }
+
+  // ---- completed lines (meta/doneLines)
+  doneTile () {
+    const n = Object.keys(this.done || {}).length
+    return h('div.hm-card.hm-done', { dataset: { card: 'done', n } },
+      h('div.kpis', h('div.kpi.ok', h('b', num(n)), h('small', 'مسارات مكتملة'))),
+      h('p.small.muted', n ? 'مسارات لعبتها باختبار حفظ بلا ولا غلطة.' : 'لسا ما في — خلّص «اختبار حفظ» لمسار بلا ولا غلطة وبينضاف لهون.'),
+      n ? h('a.btn.sm', { href: '#/exam?scope=done' }, icon('medal'), 'اختبار من المكتملة') : h('a.btn.sm', { href: '#/openings' }, icon('book'), 'الافتتاحيات'))
   }
 
   // ---- skills
@@ -179,7 +190,7 @@ class Progress {
         h('button.btn.primary.hm-export', { type: 'button', onclick: () => this.exportJson() }, icon('down'), 'نزّل تقدّمي (JSON)'),
         h('button.btn.hm-import', { type: 'button', onclick: () => file.click() }, icon('up'), 'استورد من ملف'),
         h('button.btn.hm-reset', { type: 'button', onclick: () => this.resetAll() }, icon('x'), 'صفّر التقدّم'), file),
-      h('p.small.muted', 'الاستيراد بيستبدل تقدّمك الحالي. التصفير بيمسح المراجعات والسجلّ بس — إعداداتك والنسخة الاحتياطية القديمة بيضلّوا.'))
+      h('p.small.muted', 'الاستيراد بيستبدل تقدّمك الحالي. التصفير بيمسح المراجعات والسجلّ والمسارات المكتملة بس — إعداداتك والنسخة الاحتياطية القديمة بيضلّوا.'))
   }
 
   async exportJson () {
@@ -213,7 +224,7 @@ class Progress {
       const inp = h('input.input.hm-reset-input', { type: 'text', placeholder: 'احذف', 'aria-label': 'اكتب كلمة احذف للتأكيد', autocomplete: 'off' })
       const go = h('button.btn.primary.hm-reset-go', { type: 'button', disabled: true, onclick: async () => {
         for (const k of ['item', 'log', 'day']) await store.clear(k)
-        for (const id of await store.keys('meta')) if (id !== 'settings' && id !== 'migration') await store.del('meta', id)
+        for (const id of await store.keys('meta')) if (id !== 'settings' && id !== 'migration' && id !== 'doneBackfill') await store.del('meta', id)
         close(); toast('صفّرنا التقدّم', 'ok'); this.start(true)
       } }, 'صفّر نهائياً')
       inp.addEventListener('input', () => { go.disabled = inp.value.trim() !== 'احذف' })

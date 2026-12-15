@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0 — (2026-12-15)
+
+### Completed lines
+- A line played in the memory exam with every move right first time (verified lines only) is added to «المسارات المكتملة»; it stays done.
+  Stored in `meta/doneLines` (not an item: no effect on due counts, skills or course progress); carried by export/import, cleared by reset.
+- Lesson: result sentence in the summary, `✓` in the line list and the counter «المكتملة: X من N».
+- Exam: new scope «مساراتي المكتملة» (recall questions from the student positions of done lines; deep link `#/exam?scope=done[&slug=]`)
+  and «العب مسار مكتمل كامل».
+- Course page: counter chip and «اختبار من المكتملة»; progress page: tile «مسارات مكتملة».
+- Old progress: one-time backfill from the legacy results (`clean > 0`) of lines that still exist and are verified.
+
 ## 2.0.0 — Naqla Chess Academy (2026-12-15)
 
 Complete rebuild on top of baseline commit `05301ef`. The 627 legacy paths are kept as the seed of the new position graph;

@@ -110,6 +110,8 @@ async function coursePage (el, slug, query, alive) {
     return
   }
   M?.courseProgress?.(slug, c)?.catch?.(() => {}) // refreshes the cached value the library cards read
+  try { doneMap = (await M?.doneLines?.()) || {} } catch { doneMap = {} }
+  const doneN = c.lines.filter(l => doneMap[l.id]).length
   const meta = m?.courses.find(x => x.slug === slug) || {}
   const first = c.lines.find(l => l.mandatory) || c.lines[0]
   const tab = SECTIONS.some(s => s.id === query.tab) ? query.tab : 'lines'
@@ -125,6 +127,7 @@ async function coursePage (el, slug, query, alive) {
           chip(c.color === 'w' ? 'تلعب بالأبيض' : 'تلعب بالأسود', 'side-' + c.color),
           c.core ? chip('منهج أساسي', 'purple') : chip('مكتبة إضافية', 'muted'),
           chip(linesCount(c.lines.length), ''),
+          chip('المسارات المكتملة: ' + num(doneN) + ' من ' + num(c.lines.length), (doneN ? 'ok' : 'muted') + ' done-chip', 'check', { 'data-done': String(doneN), 'data-total': String(c.lines.length) }),
           counts.verified ? chip(num(counts.verified) + ' موثّق بالمحرك', 'ok', 'check') : null,
           counts.review ? chip(num(counts.review) + ' قيد المراجعة', 'warn', 'warn') : null,
           counts.unverified ? chip(num(counts.unverified) + ' غير موثّق بعد', 'muted', 'info') : null,
@@ -133,7 +136,8 @@ async function coursePage (el, slug, query, alive) {
       h('div.ch-cta',
         h('a.btn.primary', { href: lessonHref(slug, first, 'learn') }, icon('book'), 'ابدأ التعلّم'),
         h('a.btn', { href: lessonHref(slug, first, 'guided') }, icon('target'), 'تدرّب'),
-        h('a.btn', { href: lessonHref(slug, first, 'exam') }, icon('medal'), 'اختبار حفظ'))),
+        h('a.btn', { href: lessonHref(slug, first, 'exam') }, icon('medal'), 'اختبار حفظ'),
+        doneN ? h('a.btn.done-exam', { href: '#/exam?scope=done&slug=' + slug }, icon('medal'), 'اختبار من المكتملة') : null)),
     c.cue ? h('div.cue', icon('bulb'), h('p', c.cue)) : null,
     c.warning ? h('div.banner.warn', icon('warn'), h('p', c.warning)) : null,
     meta.unverified && !meta.verified ? h('div.banner.muted', icon('info'), h('p', 'مسارات هالافتتاح لسا ما انفحصت بالمحرك. منعرضها للتعلّم، بس ما بتدخل بالمراجعة الإجبارية لحتى تتوثّق.')) : null)
@@ -175,6 +179,7 @@ async function coursePage (el, slug, query, alive) {
   await show(tab)
 }
 
+let doneMap = {}   // lineId -> {slug, at, last, clean} of the course page being shown (meta/doneLines)
 export const lessonHref = (slug, l, mode = 'learn') => '#/lesson/' + slug + (l ? '/' + l.id : '') + (mode !== 'learn' ? '?mode=' + mode : '')
 
 function defensesSection (panel, c, M) {
@@ -234,6 +239,7 @@ function lineRow (c, l, M) {
       h('div.lr-moves', bdi(preview))),
     h('div.lr-chips',
       chip(STATUS_AR[l.status] || l.status, statusK, l.status === 'verified' ? 'check' : l.status === 'review' ? 'warn' : 'info'),
+      doneMap[l.id] ? chip('✓ مكتمل', 'ok', null, { title: 'لعبته باختبار حفظ بلا ولا غلطة' }) : null,
       lvChip,
       l.cls ? chip(CLS_AR[l.cls] || l.cls, 'cls') : null,
       l.opp?.length ? chip('فيه غلطة للخصم', 'opp', 'bolt') : null,

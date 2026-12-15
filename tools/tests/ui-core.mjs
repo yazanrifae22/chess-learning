@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { serve } from '../serve.mjs'
+import { Chess } from '../../vendor/chess.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const SHOTS = path.resolve(ROOT, '../build-claude/shots-core')
@@ -144,6 +145,43 @@ async function run (vp) {
   check(`${tag} exam: line name hidden`, !txt.includes(L0.name))
   check(`${tag} exam: recall notice shown`, txt.includes('اختبار حفظ: المطلوب نقلة المنهج بالضبط'))
   await shot('exam')
+
+  // 6b. completed lines: a clean memory exam earns the line, one wrong move does not
+  const shortV = fried.lines.filter(l => l.status === 'verified').sort((x, y) => x.moves.length - y.moves.length)
+  const [LA, LB] = [shortV[0], shortV[1]]
+  const playExam = async (line, wrongFirst) => {
+    await page.goto(BASE + `#/lesson/fried-liver/${line.id}?mode=exam`)
+    await page.waitForSelector('.banner.exam')
+    const ch = new Chess()
+    for (let p = 0; p < line.moves.length; p++) {
+      const mv = ch.move(line.moves[p])
+      if (p % 2) continue
+      await page.waitForFunction(n => document.querySelectorAll('.ls-moves .mv').length === n && document.querySelector('.prompt:not(.wait)'), p, { timeout: 8000 })
+      if (p === 0 && wrongFirst) {   // a legal move that is not the book move
+        await tap('[data-sq=d2]'); await tap('[data-sq=d4]')
+        await page.waitForSelector('.fb.miss', { timeout: 4000 }); await page.waitForTimeout(1200)
+      }
+      if (vp.hasTouch) { await tap(`[data-sq=${mv.from}]`); await tap(`[data-sq=${mv.to}]`) } else await drag(page, mv.from, mv.to)
+    }
+    await page.waitForSelector('.summary', { timeout: 8000 })
+  }
+  await playExam(LA, false)
+  const noteA = await page.locator('.done-note').first().innerText()
+  check(`${tag} done lines: clean exam shows the «added» sentence`, noteA.includes('انضاف المسار للمكتملة') && noteA.includes('صار عندك 1 من ' + fried.lines.length), noteA)
+  check(`${tag} done lines: select shows ✓ on the earned line`, (await page.locator('.line-sel option:checked').textContent()).startsWith('✓ '))
+  check(`${tag} done lines: counter says 1`, (await page.locator('.done-ctr').getAttribute('data-done')) === '1' && (await page.locator('.done-ctr').innerText()).includes('المكتملة: 1 من ' + fried.lines.length))
+  check(`${tag} done lines: «test from done lines» button`, (await page.locator('.done-exam').getAttribute('href')) === '#/exam?scope=done&slug=fried-liver')
+  const stored = await page.evaluate(async () => Object.keys((await (await import('/js/core/mastery.js')).doneLines())))
+  check(`${tag} done lines: saved in the store`, stored.length === 1 && stored[0] === LA.id, stored.join(','))
+  await noOverflow('lesson summary (done)')
+  await shot('done-summary')
+  await playExam(LB, true)
+  const noteB = await page.locator('.done-note').first().innerText()
+  check(`${tag} done lines: exam with a wrong move is not added`, noteB.includes('لينحسب المسار مكتمل') && (await page.locator('.done-ctr').getAttribute('data-done')) === '1' && !(await page.locator('.line-sel option:checked').textContent()).startsWith('✓'), noteB)
+  await playExam(LA, false)
+  check(`${tag} done lines: clean again says «ثبّتّه مرة تانية»`, (await page.locator('.done-note').first().innerText()).includes('ثبّتّه مرة تانية (2 مرات)'))
+  await page.goto(BASE + '#/openings/fried-liver'); await page.waitForSelector('.line-row')
+  check(`${tag} done lines: course page chip + ✓ row`, (await page.locator('.done-chip').getAttribute('data-done')) === '1' && await page.locator(`.line-row[data-id=${LA.id}] .chip.ok`).count() >= 1)
 
   // 7. Black course orientation + flip keeps coordinates correct
   await page.goto(BASE + '#/lesson/polerio')
