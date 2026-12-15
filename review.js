@@ -2,19 +2,27 @@
 const syllabus=[0,11,12,13,14,7,15,16,17,18]
 const extras=[1,2,3,4,5,6,8,9,10]
 const all=[...syllabus,...extras].flatMap(c=>courses[c].lines.map((l,i)=>({c,i,k:c+'-'+i,l})))
-const statusOf=x=>s.results[x.k]||{}
+const statusOf=x=>s.results[x.l.id]||{}
 const finished=x=>statusOf(x).finished||statusOf(x).clean
-const mastered=x=>statusOf(x).clean>0
+const mastered=x=>memoryMastered('line',x.l.id)
 const inCourse=c=>all.filter(x=>x.c===c)
 function matchingLines(){
- const prefix=line().moves.slice(0,s.p).join(' ')
- return inCourse(s.c).filter(x=>x.i!==s.l&&x.l.moves.length>s.p&&x.l.moves.slice(0,s.p).join(' ')===prefix)
+ hydrate(line())
+ const current=posKey(new Chess(line().fens[s.p]))
+ const results=[]
+ for(const x of inCourse(s.c)){
+  if(x.i===s.l)continue
+  hydrate(x.l)
+  const p=x.l.fens.findIndex((f,i)=>i<x.l.moves.length&&f.split(' ').slice(0,4).join(' ')===current)
+  if(p>=0)results.push({...x,p})
+ }
+ return results
 }
 $('options').onclick=e=>{
  const b=e.target.closest('[data-alt]')
  if(!b||s.mode)return
  s.l=Number(b.dataset.alt)
- jump(s.p)
+ jump(Number(b.dataset.p))
 }
 const dateKey=(offset=0)=>{
  const d=new Date();d.setDate(d.getDate()+offset)
@@ -39,6 +47,7 @@ function finishLine(){
  if(!d.ids.includes(id()))d.ids.push(id())
  if(!s.mode)return
  if(s.mode===2){d.tests++;if(pass)d.passed++}
+ if(!s.partial&&s.mode===2)recordSkill('line',line().id,pass,s.helped?3:0,null,{c:s.c,l:s.l})
  if(pass&&!s.partial)r.clean=(r.clean||0)+1
  if(pass){
   if(r.last!==dateKey()||!r.stage)r.stage=Math.min(5,(r.stage||0)+1)
@@ -50,14 +59,14 @@ function finishLine(){
 function renderStudyHeader(){
  const choices=new Map()
  if(!s.mode&&!done())for(const x of matchingLines()){
-  const m=x.l.moves[s.p]
-  if(m!==line().moves[s.p]&&!choices.has(m))choices.set(m,x.i)
+  const m=x.l.moves[x.p]
+  if(m!==line().moves[s.p]&&!choices.has(m))choices.set(m,x)
  }
  $('options').hidden=!choices.size
- $('options').innerHTML=choices.size?'جرّب فرعًا آخر من هنا '+[...choices].map(([m,i])=>'<button dir="ltr" data-alt="'+i+'">'+m+'</button>').join(''):''
+ $('options').innerHTML=choices.size?'جرّب فرعًا آخر من هنا '+[...choices].map(([m,i])=>'<button dir="ltr" data-alt="'+i.i+'" data-p="'+i.p+'">'+m+'</button>').join(''):''
  const d=s.days[dateKey()]||emptyDay()
  $('today').innerHTML=icon('chart')+'هدف اليوم '+bdi(d.ids.length+' / '+s.goal)
- $('review').innerHTML=icon('shuffle')+'مراجعة اليوم · '+all.filter(due).length
+ $('review').innerHTML=icon('shuffle')+'مراجعة اليوم · '+memoryDue().length
  const entries=inCourse(s.c),hide=s.mode===2&&!done()
  $('lineLabel').textContent=s.session?'اختبار عشوائي · '+(s.session.n+1)+' من '+s.session.list.length+' · مسار '+(s.l+1):
  (s.partial?'موقف حاسم':'المسارات المكتملة')+' · '+entries.filter(finished).length+' من '+entries.length
@@ -75,11 +84,11 @@ function grade(c,l){
 }
 function plan(){
  const c=course(),l=line()
- const source=l.sample?'من مباريات <a href="https://www.pgnmentor.com/files.html">PGN Mentor</a> · '+l.source+'<br>ظهر أول '+l.depth+' نصف نقلة في '+l.sample+' مباراة ضمن العيّنة. التكملة مثال من اللعب الفعلي.':
+ const source=!course().loaded?'تفاصيل المصدر مو محمّلة.':l.sample?'من مباريات <a href="https://www.pgnmentor.com/files.html">PGN Mentor</a> · '+l.source+'<br>ظهر أول '+l.depth+' نصف نقلة في '+l.sample+' مباراة ضمن العيّنة. التكملة مثال من اللعب الفعلي.':
  l.source?'مرجع <a href="https://github.com/lichess-org/chess-openings">Lichess</a> · '+l.source+(l.refLength<l.moves.length?'، ثم تكملة تدريبية بعد '+l.refLength+' نصف نقلة.':''):
  !s.c?'المجموعة الأصلية لهجوم الكبد المقلي وردود دفاع الحصانين. بعض الخطوط تعرض أخطاء الخصم.':'مسار تدريبي من المكتبة الأولى.'
- return '<h3>'+c.name+' · '+l.name+'</h3><div class="grades">'+grade(c,l)+'</div><p>'+c.cue+'</p><p>'+(l.story||l.plan||l.notes.join(' '))+'</p>'+
- '<h3>توقّف وفكّر</h3><p>بعد '+bdi(l.moves[critical()-1]||'—')+'، ما ردّ '+color(side())+'؟</p><p>'+(l.warning||c.warning||l.hint||l.notes?.[2]||'افحص الكش والأخذ والتهديد قبل نقل القطعة.')+'</p>'+
+ return '<h3>'+c.name+' · '+l.name+'</h3><div class="grades">'+grade(c,l)+'</div><p>'+c.cue+'</p><p>'+(s.c===0?'راقب طريق الفيل باتجاه f7 قبل أي تضحية.':l.story||l.plan||l.notes?.join(' ')||'')+'</p>'+
+ '<h3>توقّف وفكّر</h3><p>بعد '+bdi(l.moves[critical()-1]||'—')+'، ما ردّ '+color(side())+'؟</p><p>'+(s.c===0?'احسب الردود القانونية على الكش.':l.warning||c.warning||l.hint||l.notes?.[2]||'افحص الكش والأخذ والتهديد قبل نقل القطعة.')+'</p>'+
  '<button class="primary" data-do="drill">جرّب الموقف الآن</button><h3>مصدر المسار</h3><p>'+(l.eco?l.eco+' · ':'')+source+'</p><small>درجات السهولة والهجوم تقديرية للتعلّم. المسارات أمثلة ولا تضمن أفضل نقلة في كل وضع.</small>'
 }
 function renderStory(){
@@ -92,12 +101,13 @@ function folder(c){
  return `<button class="course" data-folder="${c}"><span>${course.name}<small>${course.en}</small><small>${grade(course)}</small></span><span>${bdi(n+' / '+list.length)}<progress value="${n}" max="${list.length}"></progress></span></button>`
 }
 function library(){
- openModal('مكتبة الافتتاحيات','<p>منهج '+bdi('1500+')+' · ٥٤٦ مسارًا. الدرجات تقديرية من خمس نقاط، والأعلى أسهل أو أكثر هجومية.</p><h3>بالأبيض · ٢٥١ مسارًا</h3>'+syllabus.slice(0,5).map(folder).join('')+'<h3>بالأسود · ٢٩٥ مسارًا</h3>'+syllabus.slice(5).map(folder).join('')+'<h3>مكتبة إضافية · ٨١ مسارًا</h3>'+extras.map(folder).join(''))
+ openModal('مكتبة الافتتاحيات','<p>مكتبة اختيارية · الأمثلة غير معتمدة كتوصيات · ٥٤٦ مسارًا. الدرجات تقديرية من خمس نقاط، والأعلى أسهل أو أكثر هجومية.</p><h3>بالأبيض · ٢٥١ مسارًا</h3>'+syllabus.slice(0,5).map(folder).join('')+'<h3>بالأسود · ٢٩٥ مسارًا</h3>'+syllabus.slice(5).map(folder).join('')+'<h3>مكتبة إضافية · ٨١ مسارًا</h3>'+extras.map(folder).join(''))
 }
 function browse(c){
+ courseDetail(c)
  const list=inCourse(c),n=list.filter(finished).length,next=list.find(x=>!finished(x))
  openModal(courses[c].name,`<button data-do="library">← كل الافتتاحيات</button><p>${courses[c].cue}</p><p>مكتمل ${n} من ${list.length} · متقن ${list.filter(mastered).length}</p><div class="row"><button class="primary" data-learn="${(next||list[0]).k}">${next?'تابع التعلّم':'ابدأ من جديد'}</button><button data-test="${c}" ${n?'':'disabled'}>اختبر المكتمل</button></div><input id="search" placeholder="ابحث باسم الفرع أو النقلة" aria-label="بحث"><div id="matches"></div>`)
- function filter(){
+ courseTools(c);function filter(){
   let last=''
   $('matches').innerHTML=list.filter(x=>(x.l.name+' '+(x.l.group||'')+' '+x.l.moves.join(' ')).toLowerCase().includes($('search').value.toLowerCase().trim())).map(x=>{
    const g=x.l.group||'المسارات الرئيسية',heading=g===last?'':'<h3>'+g+'</h3>'
@@ -116,7 +126,7 @@ function pools(){
   ['افتتاحيات أتممت كل مساراتها',all.filter(x=>completed.has(x.c))],
   ['المكتمل من الافتتاح الحالي',inCourse(s.c).filter(finished)],
   ['مواقف أخطأت فيها',all.filter(x=>statusOf(x).miss!=null)],
-  ['تحدّي المنهج كاملًا',all.filter(x=>syllabus.includes(x.c))]
+  ['تحدّي المكتبة الاختياري',all.filter(x=>syllabus.includes(x.c))]
  ]
 }
 function quiz(){
@@ -141,14 +151,14 @@ function ask(session){
 }
 function nextQuestion(){
  const t=s.session
- if(s.errors||s.helped)t.failed.push(id());else t.passed++
+ if(s.errors||s.helped)t.failed.push(s.c+'-'+s.l);else t.passed++
  if(++t.n<t.list.length)return ask(t)
  s.session=null;render()
  openModal('نتيجة الاختبار','<h3>بلا أخطاء '+t.passed+' من '+t.list.length+'</h3><p>أقرب مراجعة ناجحة بعد يوم، ثم ٣ و٧ و١٤ و٣٠ يومًا. الأخطاء تعود اليوم.</p>'+t.failed.map(k=>{const x=all.find(x=>x.k===k);return '<button class="course" data-learn="'+k+'">'+courses[x.c].name+' · '+x.l.name+'</button>'}).join('')+'<button class="primary" data-do="quiz">اختبار آخر</button>')
 }
 function reveal(){
  s.helped=true;result().miss=s.p;result().due=dateKey();result().stage=0
- hint=true;notice='كشفت الحلّ. نفّذ النقلة ثم أكمل من الذاكرة.';render()
+ hintLevel=3;hint=true;notice='كشفت الحلّ. نفّذ النقلة ثم أكمل من الذاكرة.';render()
 }
 function stats(){
  const keys=Object.keys(s.days).sort().reverse()
@@ -157,9 +167,9 @@ function stats(){
  while(active(s.days[dateKey(offset--)]))streak++
  const core=all.filter(x=>syllabus.includes(x.c))
  const rows=[...new Set([dateKey(),...keys])]
- openModal('تقدّمي اليومي',`<h3>منهج 1500+ · ${core.filter(finished).length} من 546</h3><progress max="546" value="${core.filter(finished).length}"></progress>
+ openModal('تقدّمي اليومي',`<h3>مسارات المكتبة · ${core.filter(finished).length} من 546</h3><progress max="546" value="${core.filter(finished).length}"></progress>
  <p>إتقان المنهج ★ ${core.filter(mastered).length} · كل المكتبة ${all.filter(mastered).length} من ${all.length}</p>
- <p>أيام متتالية ${streak} · مستحقّ الآن ${all.filter(due).length}</p>
+ <p>أيام متتالية ${streak} · مستحقّ الآن ${memoryDue().length}</p>
  <div class="row"><label for="goal">هدف اليوم بالمسارات</label><select id="goal">${[1,3,5,10,15,20].map(n=>'<option '+(s.goal===n?'selected':'')+'>'+n+'</option>').join('')}</select></div>
  <button class="primary" data-do="quiz">ابدأ المراجعة</button>
  <h3>آخر سبعة أيام</h3><div class="week">${Array.from({length:7},(_,i)=>{
@@ -170,9 +180,9 @@ function stats(){
  const d=s.days[k]||emptyDay(),n=d.wrong+d.right
  return '<tr><td dir="ltr">'+k+'</td><td>'+d.ids.length+'</td><td>'+(n?Math.round(d.right*100/n)+'%':'—')+'</td><td>'+bdi(d.passed+' / '+d.tests)+'</td></tr>'
  }).join('')}</tbody></table>
- <p>يُحسب كل مسار مرة يوميًا عند بلوغ النهاية، حتى في تدريب المواقف. الدقّة نسبة النقلات الصحيحة في التدريب والاختبار. النجمة لمسار كامل بلا أخطاء أو تلميحات.</p>
+ <p>يُحسب كل مسار مرة يوميًا عند بلوغ النهاية، حتى في تدريب المواقف. الدقّة نسبة النقلات الصحيحة في التدريب والاختبار. النجمة للاسترجاع الناجح بمراجعات متباعدة.</p>
  <h3>حسب الافتتاح</h3>${[...syllabus,...extras].map(folder).join('')}`)
- $('goal').onchange=e=>{s.goal=Number(e.target.value);render();stats()}
+ dashboard();$('goal').onchange=e=>{s.goal=Number(e.target.value);try{localStorage.setItem(key,JSON.stringify(s))}catch{}render();stats()}
 }
 function drill(){modal.close();start(s.c,s.l,1,true);window.scrollTo(0,0)}
 $('content').onclick=e=>{
@@ -186,10 +196,9 @@ $('content').onclick=e=>{
  if(d.test!=null)begin(inCourse(+d.test).filter(finished))
 }
 $('story').addEventListener('click',e=>{if(e.target.closest('[data-do="drill"]'))drill()})
-$('info').onclick=()=>openModal('الخطة والمستوى',plan())
+$('info').onclick=async()=>{await courseDetail(s.c);openModal('الخطة والمستوى',plan())}
 $('drill').onclick=drill
 $('browse').onclick=()=>browse(s.c)
 $('quiz').onclick=$('review').onclick=quiz
-$('stats').onclick=$('today').onclick=stats
+$('stats').onclick=$('today').onclick=()=>withCards(stats)
 $('library').onclick=$('change').onclick=library
-render()
