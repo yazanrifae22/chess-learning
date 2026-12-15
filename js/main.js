@@ -61,6 +61,7 @@ async function load (name) {
 
 async function render () {
   const my = ++token
+  view.classList.remove('busy'); view.removeAttribute('aria-busy') // a superseded navigation may have set it
   const r = parseHash()
   setActive(r.route == null ? null : (NAV_OF[r.route] ?? r.route))
   const candidates = r.route == null ? [] : ROUTES[r.route].mods
@@ -70,11 +71,16 @@ async function render () {
     try { if (current.unmount.update(r.params, r.query) === true) return } catch (e) { console.error(e) }
   }
 
+  // on a slow connection the view's module can take seconds to arrive: say so instead of looking frozen
+  const slow = setTimeout(() => { if (my === token) { view.classList.add('busy'); view.setAttribute('aria-busy', 'true') } }, 180)
   let found = null
-  for (const name of candidates) { found = await load(name); if (found) break }
-  if (my !== token) return
-  if (!found) found = await load('_stub')
-  if (my !== token) return
+  try {
+    for (const name of candidates) { found = await load(name); if (found) break }
+    if (my !== token) return
+    if (!found) found = await load('_stub')
+    if (my !== token) return
+  } finally { clearTimeout(slow) }
+  view.classList.remove('busy'); view.removeAttribute('aria-busy')
 
   try { current?.unmount?.() } catch (e) { console.error(e) }
   current = null

@@ -65,6 +65,10 @@ everything around them is new. Merged into the repository and deployed on 2026-1
 ### Removed
 - `lessons.js` (monolithic data), stored board snapshots, index-based progress keys, template explanation generator.
 
+### After the first deployment
+- Navigation shows a loading bar and dims the old screen while the next screen downloads. Found by checking the live site on
+  a slow connection: the menu changed but nothing said the page was still arriving.
+
 ### Hand-over
 - This build was developed in a separate folder while another build was developed in the repository working tree. On the
   owner's request it was merged on top of that build's commit `f89b98a` and deployed to GitHub Pages on 2026-12-15. This
