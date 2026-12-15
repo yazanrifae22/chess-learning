@@ -1,0 +1,1001 @@
+[
+ {
+  "named": true,
+  "best_defense": "Ndf6",
+  "notes": "Same trap arises after 3.Nd2 dxe4 4.Nxe4 Nd7 5.Qe2.",
+  "id": "caro-steinitz-smothered-mate",
+  "name_en": "Caro-Kann Smothered Mate (4...Nd7 5.Qe2)",
+  "name_ar": "مات الحصان المخنوق في كارو-كان",
+  "opening": "caro-kann",
+  "student": "black",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "c6",
+   "d4",
+   "d5",
+   "Nc3",
+   "dxe4",
+   "Nxe4",
+   "Nd7",
+   "Qe2"
+  ],
+  "mistake": "Ngf6",
+  "punishment": [
+   "Nd6#"
+  ],
+  "mechanism": [
+   "smothered-mate",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "Developing the second knight to f6 looks normal, but it blocks the d7 knight and leaves e8 without escape squares.",
+  "sources": [
+   {
+    "title": "Caro–Kann Defence – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": false,
+  "best_defense": "cxd4",
+  "notes": "Wikipedia marks 15...c5 as dubious and 16...Qb6? as the error, 16...cxd4 needed. Full game ends 31.Rh7#.",
+  "id": "caro-classical-h4-h5-milman-fang",
+  "name_en": "Classical Caro-Kann h-pawn attack (Milman-Fang)",
+  "name_ar": "هجوم البيدق h في كارو-كان الكلاسيكي",
+  "opening": "caro-kann",
+  "student": "black",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "c6",
+   "d4",
+   "d5",
+   "Nc3",
+   "dxe4",
+   "Nxe4",
+   "Bf5",
+   "Ng3",
+   "Bg6",
+   "h4",
+   "h6",
+   "Nf3",
+   "Nd7",
+   "h5",
+   "Bh7",
+   "Bd3",
+   "Bxd3",
+   "Qxd3",
+   "e6",
+   "Bf4",
+   "Bb4+",
+   "c3",
+   "Be7",
+   "O-O-O",
+   "Ngf6",
+   "Kb1",
+   "O-O",
+   "Ne5",
+   "c5",
+   "Qf3"
+  ],
+  "mistake": "Qb6",
+  "punishment": [
+   "Nxd7",
+   "Nxd7",
+   "d5",
+   "exd5",
+   "Nf5"
+  ],
+  "mechanism": [
+   "king-hunt",
+   "opening-checkmate"
+  ],
+  "reward": "attack",
+  "why_tempting": "Hitting b2 and d4 with ...Qb6 looks active, but Black ignores White's kingside attack.",
+  "sources": [
+   {
+    "title": "Caro–Kann Defence (Milman vs Fang, 2005) – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": false,
+  "best_defense": "Bc8",
+  "notes": "Wikipedia: Black must play 5...Bc8 to avoid losing the b-pawn. Black gets some activity after Qxb7 Nbd7 so reward is only a pawn.",
+  "id": "slav-3-nf3-bf5-qb3",
+  "name_en": "Early ...Bf5 Slav b7 pitfall (cxd5 + Qb3)",
+  "name_ar": "فخ البيدق b7 في السلاف بعد ...Bf5 المبكر",
+  "opening": "slav",
+  "student": "black",
+  "kind": "counter-trap",
+  "setup": [
+   "d4",
+   "d5",
+   "c4",
+   "c6",
+   "Nf3",
+   "Bf5",
+   "cxd5",
+   "cxd5",
+   "Qb3"
+  ],
+  "mistake": "e6",
+  "punishment": [
+   "Qxb7"
+  ],
+  "mechanism": [
+   "double-attack",
+   "material-win"
+  ],
+  "reward": "pawn",
+  "why_tempting": "Developing with ...e6 is natural, forgetting that the Bf5 move left b7 undefended.",
+  "sources": [
+   {
+    "title": "Slav Defense – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Slav_Defense"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Na5",
+  "notes": "Page opened did not show the Fried Liver text (cut off); line is standard theory. Black king exposed, White has strong attack (not forced mate).",
+  "id": "fried-liver-attack",
+  "name_en": "Fried Liver Attack",
+  "name_ar": "هجوم الكبد المقلي",
+  "opening": "polerio",
+  "student": "black",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "d5",
+   "exd5"
+  ],
+  "mistake": "Nxd5",
+  "punishment": [
+   "Nxf7",
+   "Kxf7",
+   "Qf3+",
+   "Ke6",
+   "Nc3"
+  ],
+  "mechanism": [
+   "f7-f2-sacrifice",
+   "king-hunt"
+  ],
+  "reward": "attack",
+  "why_tempting": "Recapturing the pawn on d5 looks like the obvious move.",
+  "sources": [
+   {
+    "title": "Two Knights Defense – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Two_Knights_Defense"
+   }
+  ],
+  "source_checked": false
+ },
+ {
+  "named": false,
+  "best_defense": "Be2",
+  "notes": "Wikipedia says Black wins material with 10...Qd4. Engine check needed to confirm exact material gain and best White reply (11.Nxc6?).",
+  "id": "polerio-8-ba4-h6-qd4",
+  "name_en": "Polerio 8.Ba4? h6 9.Nf3 e4 10.Ne5 Qd4",
+  "name_ar": "فخ بوليريو: ...Qd4 بعد Ba4",
+  "opening": "polerio",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "d5",
+   "exd5",
+   "Na5",
+   "Bb5+",
+   "c6",
+   "dxc6",
+   "bxc6"
+  ],
+  "mistake": "Ba4",
+  "punishment": [
+   "h6",
+   "Nf3",
+   "e4",
+   "Ne5",
+   "Qd4"
+  ],
+  "mechanism": [
+   "double-attack",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Keeping the bishop pair on the diagonal looks natural; White must play 8.Be2 / 8.Bd3 / 8.Qf3 instead.",
+  "sources": [
+   {
+    "title": "Two Knights Defense – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Two_Knights_Defense"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Nxe5",
+  "notes": "Wikipedia: same mate if White first exchanges knights on e5 (see next entry). Named for Georg Kieninger, Vienna 1925.",
+  "id": "kieninger-trap",
+  "name_en": "Kieninger Trap",
+  "name_ar": "فخ كينينغر",
+  "opening": "budapest",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "Nf6",
+   "c4",
+   "e5",
+   "dxe5",
+   "Ng4",
+   "Bf4",
+   "Nc6",
+   "Nf3",
+   "Bb4+",
+   "Nbd2",
+   "Qe7",
+   "a3",
+   "Ngxe5"
+  ],
+  "mistake": "axb4",
+  "punishment": [
+   "Nd3#"
+  ],
+  "mechanism": [
+   "smothered-mate",
+   "pin",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "Winning a whole bishop with axb4 looks free.",
+  "sources": [
+   {
+    "title": "Budapest Gambit – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Bxe5",
+  "notes": "Best defense given as Bxe5 is my own suggestion, verify with engine.",
+  "id": "kieninger-trap-after-exchange",
+  "name_en": "Kieninger Trap (after knight exchange on e5)",
+  "name_ar": "فخ كينينغر بعد تبادل الحصانين",
+  "opening": "budapest",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "Nf6",
+   "c4",
+   "e5",
+   "dxe5",
+   "Ng4",
+   "Bf4",
+   "Nc6",
+   "Nf3",
+   "Bb4+",
+   "Nbd2",
+   "Qe7",
+   "a3",
+   "Ngxe5",
+   "Nxe5",
+   "Nxe5"
+  ],
+  "mistake": "axb4",
+  "punishment": [
+   "Nd3#"
+  ],
+  "mechanism": [
+   "smothered-mate",
+   "pin",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "The bishop on b4 still looks en prise.",
+  "sources": [
+   {
+    "title": "Budapest Gambit – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": null,
+  "notes": "Wikipedia gives the miniature without naming the losing move; I picked 9.dxc7. Verify that 9.dxc7 is the real mistake and whether 10.Qd1 is forced.",
+  "id": "budapest-fajarowicz-miniature",
+  "name_en": "Fajarowicz Miniature (Nd3# finish)",
+  "name_ar": "خاتمة فاجاروفيتش بمات Nd3",
+  "opening": "budapest",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "Nf6",
+   "c4",
+   "e5",
+   "dxe5",
+   "Ne4",
+   "Qc2",
+   "Bb4+",
+   "Nd2",
+   "d5",
+   "exd6",
+   "Bf5",
+   "Qa4+",
+   "Nc6",
+   "a3",
+   "Nc5"
+  ],
+  "mistake": "dxc7",
+  "punishment": [
+   "Qe7",
+   "Qd1",
+   "Nd3#"
+  ],
+  "mechanism": [
+   "smothered-mate",
+   "king-hunt",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "Grabbing a pawn with check-free dxc7 and threatening a queen looks strong.",
+  "sources": [
+   {
+    "title": "Budapest Gambit – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": false,
+  "best_defense": "Bd2",
+  "notes": "Wikipedia: 7...Nxf4 wins a pawn. Best defense my guess (wiki says 7.Bd2 Qe7! is also awkward) - verify.",
+  "id": "budapest-alekhine-7-nbd2",
+  "name_en": "Budapest Alekhine 7.Nbd2? loses a pawn",
+  "name_ar": "فخ ألخين في بودابست: Nbd2",
+  "opening": "budapest",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "Nf6",
+   "c4",
+   "e5",
+   "dxe5",
+   "Ng4",
+   "e4",
+   "Nxe5",
+   "f4",
+   "Ng6",
+   "Nf3",
+   "Bb4+"
+  ],
+  "mistake": "Nbd2",
+  "punishment": [
+   "Nxf4"
+  ],
+  "mechanism": [
+   "pin",
+   "poisoned-pawn"
+  ],
+  "reward": "pawn",
+  "why_tempting": "Blocking with Nbd2 looks natural but pins itself and leaves f4 hanging.",
+  "sources": [
+   {
+    "title": "Budapest Gambit – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": false,
+  "best_defense": null,
+  "notes": "Wikipedia: after 8.Bxb4 Qxb4+ Black double-attacks b2 and f4. Continuation here is my own; engine verify.",
+  "id": "budapest-alekhine-7-bd2-qe7",
+  "name_en": "Budapest Alekhine 7.Bd2 Qe7 8.Bxb4?",
+  "name_ar": "بودابست: Bxb4 بعد Qe7",
+  "opening": "budapest",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "Nf6",
+   "c4",
+   "e5",
+   "dxe5",
+   "Ng4",
+   "e4",
+   "Nxe5",
+   "f4",
+   "Ng6",
+   "Nf3",
+   "Bb4+",
+   "Bd2",
+   "Qe7"
+  ],
+  "mistake": "Bxb4",
+  "punishment": [
+   "Qxb4+",
+   "Qd2",
+   "Qxd2+",
+   "Nbxd2",
+   "Nxf4"
+  ],
+  "mechanism": [
+   "double-attack"
+  ],
+  "reward": "pawn",
+  "why_tempting": "Winning the bishop pair by taking on b4 looks logical.",
+  "sources": [
+   {
+    "title": "Budapest Gambit – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Bd5",
+  "notes": "Wikipedia suggests 8.Bd5 or 8.c3 instead of Qxd4. Steiner-Capablanca, Budapest 1929.",
+  "id": "noahs-ark-trap",
+  "name_en": "Noah's Ark Trap",
+  "name_ar": "فخ سفينة نوح",
+  "opening": "ruy-lopez",
+  "student": "white",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bb5",
+   "a6",
+   "Ba4",
+   "d6",
+   "d4",
+   "b5",
+   "Bb3",
+   "Nxd4",
+   "Nxd4",
+   "exd4"
+  ],
+  "mistake": "Qxd4",
+  "punishment": [
+   "c5",
+   "Qd5",
+   "Be6",
+   "Qc6+",
+   "Bd7",
+   "Qd5",
+   "c4"
+  ],
+  "mechanism": [
+   "bishop-trap",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Grabbing the pawn with the queen centralises it and looks free.",
+  "sources": [
+   {
+    "title": "Noah's Ark Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Noah%27s_Ark_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "O-O",
+  "notes": "Wikipedia main line 5.Nxe5 c6 6.Nc4 Ng6 (not shown in this entry). My punishment line is 6.Bc4 Qa5+ winning the e5 knight; check Stockfish.",
+  "id": "mortimer-trap",
+  "name_en": "Mortimer Trap",
+  "name_ar": "فخ مورتيمر",
+  "opening": "ruy-lopez",
+  "student": "white",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bb5",
+   "Nf6",
+   "d3",
+   "Ne7"
+  ],
+  "mistake": "Nxe5",
+  "punishment": [
+   "c6",
+   "Bc4",
+   "Qa5+",
+   "Nc3",
+   "Qxe5"
+  ],
+  "mechanism": [
+   "pin",
+   "knight-fork",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "The e5 pawn looks undefended once Black plays ...Ne7.",
+  "sources": [
+   {
+    "title": "Mortimer Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mortimer_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Ne1",
+  "notes": "Wikipedia lists 8.Nxe5?? Qh4! 9.f4 g3 10.Qh5 Rxh5 11.Rf3 Qh1#. Best defense Ne1 is my guess - verify.",
+  "id": "fishing-pole-trap-exchange-ruy",
+  "name_en": "Fishing Pole Trap (Exchange Ruy)",
+  "name_ar": "فخ سنارة الصيد",
+  "opening": "ruy-lopez",
+  "student": "white",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bb5",
+   "a6",
+   "Bxc6",
+   "dxc6",
+   "O-O",
+   "Bg4",
+   "h3",
+   "h5",
+   "hxg4",
+   "hxg4"
+  ],
+  "mistake": "Nxe5",
+  "punishment": [
+   "Qh4",
+   "f4",
+   "g3",
+   "Qh5",
+   "Rxh5",
+   "Rf3",
+   "Qh1#"
+  ],
+  "mechanism": [
+   "king-hunt",
+   "opening-checkmate",
+   "queen-sacrifice"
+  ],
+  "reward": "mate",
+  "why_tempting": "Winning the e5 pawn while Black seems to have sacrificed a bishop.",
+  "sources": [
+   {
+    "title": "Fishing Pole Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fishing_Pole_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Nxe5",
+  "notes": "Wikipedia: 11...Qd7?? 12.Nxe6 then Rxe4 wins a piece. Best defense my guess (11...Nxe5 / 11...Nxd4). Verify.",
+  "id": "tarrasch-trap-open-ruy",
+  "name_en": "Tarrasch Trap (Open Ruy Lopez)",
+  "name_ar": "فخ تاراش في روي لوبيز المفتوح",
+  "opening": "ruy-lopez",
+  "student": "white",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bb5",
+   "a6",
+   "Ba4",
+   "Nf6",
+   "O-O",
+   "Nxe4",
+   "d4",
+   "b5",
+   "Bb3",
+   "d5",
+   "dxe5",
+   "Be6",
+   "c3",
+   "Be7",
+   "Re1",
+   "O-O",
+   "Nd4"
+  ],
+  "mistake": "Qd7",
+  "punishment": [
+   "Nxe6",
+   "fxe6",
+   "Rxe4"
+  ],
+  "mechanism": [
+   "removing-the-defender",
+   "material-win",
+   "overloaded-defender"
+  ],
+  "reward": "piece",
+  "why_tempting": "Unpinning and pre-empting Nxe6 with ...Qd7 looks like a normal developing move.",
+  "sources": [
+   {
+    "title": "Tarrasch Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tarrasch_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Nf3",
+  "notes": "Direct Elephant Trap page returned 404; line is standard (Black ends a piece up after ...Kxd8). Verify by engine.",
+  "id": "elephant-trap",
+  "name_en": "Elephant Trap",
+  "name_ar": "فخ الفيل",
+  "opening": "queens-gambit",
+  "student": "white",
+  "kind": "counter-trap",
+  "setup": [
+   "d4",
+   "d5",
+   "c4",
+   "e6",
+   "Nc3",
+   "Nf6",
+   "Bg5",
+   "Nbd7",
+   "cxd5",
+   "exd5"
+  ],
+  "mistake": "Nxd5",
+  "punishment": [
+   "Nxd5",
+   "Bxd8",
+   "Bb4+",
+   "Qd2",
+   "Bxd2+",
+   "Kxd2",
+   "Kxd8"
+  ],
+  "mechanism": [
+   "pin",
+   "queen-sacrifice",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "The d5 pawn seems to hang because the Nf6 is pinned to the queen.",
+  "sources": [
+   {
+    "title": "Elephant Trap – Wikipedia (list of traps links here)",
+    "url": "https://en.wikipedia.org/wiki/List_of_chess_traps"
+   }
+  ],
+  "source_checked": false
+ },
+ {
+  "named": true,
+  "best_defense": null,
+  "notes": "Alekhine-Rubinstein, San Remo 1930. Wikipedia: 12...f5 13.Nxd5 wins a pawn and 13...cxd5?? 14.Bc7 traps the queen. Best defense my guess - verify.",
+  "id": "rubinstein-trap-qgd",
+  "name_en": "Rubinstein Trap",
+  "name_ar": "فخ روبنشتاين",
+  "opening": "queens-gambit",
+  "student": "white",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "d5",
+   "Nf3",
+   "Nf6",
+   "c4",
+   "e6",
+   "Bg5",
+   "Nbd7",
+   "e3",
+   "Be7",
+   "Nc3",
+   "O-O",
+   "Rc1",
+   "Re8",
+   "Qc2",
+   "a6",
+   "cxd5",
+   "exd5",
+   "Bd3",
+   "c6",
+   "O-O",
+   "Ne4",
+   "Bf4",
+   "f5",
+   "Nxd5"
+  ],
+  "mistake": "cxd5",
+  "punishment": [
+   "Bc7",
+   "Qxc7",
+   "Qxc7"
+  ],
+  "mechanism": [
+   "queen-trap",
+   "material-win"
+  ],
+  "reward": "queen",
+  "why_tempting": "Recapturing the knight on d5 is the obvious move; the c7 bishop then traps the queen.",
+  "sources": [
+   {
+    "title": "Rubinstein Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rubinstein_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": false,
+  "best_defense": "Nf6",
+  "notes": "FROM MEMORY, NOT SOURCE CHECKED. Qf3 threatens Qxa8 and Bxb5+/Qxf7; engine should confirm a material win (likely exchange or piece).",
+  "id": "qga-b5-qf3-trap",
+  "name_en": "QGA ...b5 greedy pawn trap (a4, Qf3)",
+  "name_ar": "فخ ...b5 في رد الملكة المقبول",
+  "opening": "queens-gambit",
+  "student": "white",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "d5",
+   "c4",
+   "dxc4",
+   "e3"
+  ],
+  "mistake": "b5",
+  "punishment": [
+   "a4",
+   "c6",
+   "axb5",
+   "cxb5",
+   "Qf3"
+  ],
+  "mechanism": [
+   "double-attack",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Holding the extra pawn with ...b5 looks natural but loosens the queenside and the a8 rook.",
+  "sources": [
+   {
+    "title": "Queen's Gambit Accepted - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Accepted"
+   }
+  ],
+  "source_checked": false
+ },
+ {
+  "named": false,
+  "best_defense": "Qe7",
+  "notes": "Wikipedia marks 12...Qxc5? and 13.Bxh7+!!; White won the game. Best defense my guess - verify.",
+  "id": "london-bxh7-kamsky-shankland",
+  "name_en": "London Bxh7+ shot (Kamsky-Shankland 2014)",
+  "name_ar": "تضحية Bxh7+ في لندن",
+  "opening": "london",
+  "student": "white",
+  "kind": "trap",
+  "setup": [
+   "d4",
+   "Nf6",
+   "Bf4",
+   "d5",
+   "e3",
+   "e6",
+   "Nd2",
+   "c5",
+   "c3",
+   "Nc6",
+   "Ngf3",
+   "Bd6",
+   "Bg3",
+   "O-O",
+   "Bd3",
+   "Qe7",
+   "Ne5",
+   "Nd7",
+   "Nxd7",
+   "Bxd7",
+   "Bxd6",
+   "Qxd6",
+   "dxc5"
+  ],
+  "mistake": "Qxc5",
+  "punishment": [
+   "Bxh7+",
+   "Kxh7",
+   "Qh5+",
+   "Kg8",
+   "Ne4"
+  ],
+  "mechanism": [
+   "greek-gift",
+   "queen-sacrifice",
+   "king-hunt",
+   "knight-fork"
+  ],
+  "reward": "attack",
+  "why_tempting": "Recapturing the c5 pawn with the queen looks normal, but it leaves h7 and the d6 diagonal loose.",
+  "sources": [
+   {
+    "title": "London System – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/London_System"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Rd1",
+  "notes": "Smith-Morra Gambit. Wikipedia: 9.h3?? Nd4!, 10.Nxd4 Qh2#; if 10.Qd3/Qd1 then Nxf3+ and Qh2# ideas. Best defense Rd1 my guess.",
+  "id": "siberian-trap",
+  "name_en": "Siberian Trap",
+  "name_ar": "الفخ السيبيري",
+  "opening": "sicilian",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "c5",
+   "d4",
+   "cxd4",
+   "c3",
+   "dxc3",
+   "Nxc3",
+   "Nc6",
+   "Nf3",
+   "e6",
+   "Bc4",
+   "Qc7",
+   "O-O",
+   "Nf6",
+   "Qe2",
+   "Ng4"
+  ],
+  "mistake": "h3",
+  "punishment": [
+   "Nd4",
+   "Nxd4",
+   "Qh2#"
+  ],
+  "mechanism": [
+   "opening-checkmate",
+   "queen-sacrifice",
+   "removing-the-defender"
+  ],
+  "reward": "mate",
+  "why_tempting": "Kicking the knight with h3 looks natural.",
+  "sources": [
+   {
+    "title": "Siberian Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Siberian_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Nd7",
+  "notes": "Wikipedia: Black avoids it with 6...e6. Best defense listed here is my guess (8...Nd7); verify with engine.",
+  "id": "magnus-smith-trap",
+  "name_en": "Magnus Smith Trap",
+  "name_ar": "فخ ماغنوس سميث",
+  "opening": "sicilian",
+  "student": "black",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "c5",
+   "Nf3",
+   "d6",
+   "d4",
+   "cxd4",
+   "Nxd4",
+   "Nf6",
+   "Nc3",
+   "Nc6",
+   "Bc4",
+   "g6",
+   "Nxc6",
+   "bxc6",
+   "e5"
+  ],
+  "mistake": "dxe5",
+  "punishment": [
+   "Bxf7+",
+   "Kxf7",
+   "Qxd8"
+  ],
+  "mechanism": [
+   "removing-the-defender",
+   "queen-sacrifice",
+   "pin"
+  ],
+  "reward": "queen",
+  "why_tempting": "Taking the e5 pawn looks like a free pawn, but the d8 queen is on the same diagonal as f7.",
+  "sources": [
+   {
+    "title": "Magnus Smith Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Magnus_Smith_Trap"
+   }
+  ],
+  "source_checked": true
+ },
+ {
+  "named": true,
+  "best_defense": "Bxc6",
+  "notes": "Wikipedia: 4.Ba4?? b5 5.Bb3 c4 traps the bishop; 4.Bxc6 is needed. Black should confirm 5.Bb3 c4 6.Bxc4 bxc4 leaves White with pawn compensation only if b-pawn... verify with engine: it should win a piece for a pawn.",
+  "id": "rossolimo-noahs-ark",
+  "name_en": "Noah's Ark Trap (Rossolimo version)",
+  "name_ar": "فخ سفينة نوح في روسوليمو",
+  "opening": "sicilian",
+  "student": "black",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "c5",
+   "Nf3",
+   "Nc6",
+   "Bb5",
+   "a6"
+  ],
+  "mistake": "Ba4",
+  "punishment": [
+   "b5",
+   "Bb3",
+   "c4"
+  ],
+  "mechanism": [
+   "bishop-trap",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Retreating the bishop to a4 keeps the pin-like pressure on c6.",
+  "sources": [
+   {
+    "title": "Noah's Ark Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Noah%27s_Ark_Trap"
+   }
+  ],
+  "source_checked": true
+ }
+]

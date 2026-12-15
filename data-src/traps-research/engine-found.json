@@ -1,0 +1,97 @@
+[
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "polerio-bd7-auto-castle",
+  "name_en": "Polerio / Bd7: the automatic castle",
+  "name_ar": "التبييت الأوتوماتيكي بخط بوليريو Bd7",
+  "opening": "fried-liver",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "d5",
+   "exd5",
+   "Na5",
+   "Bb5+",
+   "Bd7",
+   "Qe2",
+   "Be7",
+   "Nf3",
+   "Nxd5",
+   "Bxd7+",
+   "Qxd7",
+   "Nxe5",
+   "Qe6",
+   "Nd3",
+   "O-O"
+  ],
+  "mistake": "O-O",
+  "punishment": [
+   "Qxe2"
+  ],
+  "best_defense": "Nc3",
+  "mechanism": [
+   "loose-piece",
+   "removing-the-defender"
+  ],
+  "reward": "queen",
+  "why_tempting": "Castling looks like the natural developing move, but the king on e1 was the only defender of the queen on e2.",
+  "sources": [
+   {
+    "title": "This project's Stockfish 18 study of the Polerio/Bd7 line (depth 26), tools/analyze-polerio.mjs",
+    "url": null
+   }
+  ],
+  "notes": "Found by engine analysis, not taken from the literature. 12.Nc3 or 12.Qxe6 keep White's extra pawn."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": false,
+  "id": "fried-liver-nxf7-sacrifice",
+  "name_en": "Fried Liver Attack (the Nxf7 sacrifice)",
+  "name_ar": "هجوم الكبد المقلي — تضحية Nxf7",
+  "opening": "fried-liver",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "d5",
+   "exd5"
+  ],
+  "mistake": "Nxd5",
+  "punishment": [
+   "Nxf7",
+   "Kxf7",
+   "Qf3+",
+   "Ke6",
+   "Nc3"
+  ],
+  "best_defense": "Na5",
+  "mechanism": [
+   "f7-f2-sacrifice",
+   "king-hunt"
+  ],
+  "reward": "attack",
+  "why_tempting": "Recapturing the pawn on d5 looks like the obvious move.",
+  "sources": [
+   {
+    "title": "Two Knights Defense – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Two_Knights_Defense"
+   }
+  ],
+  "notes": "White-side mirror of the researched entry 'fried-liver-attack' (black.json), added by the orchestrator so that the course keeps its namesake entry whatever the engine verdict is. The verdict itself (status, size) is computed by tools/build-traps.mjs and is not edited by hand."
+ }
+]

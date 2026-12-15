@@ -1,3 +1,4 @@
 node_modules/
-__pycache__/
-*.pyc
+tools/tests/out/
+tools/scratch*/
+*.log

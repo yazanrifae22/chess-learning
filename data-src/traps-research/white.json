@@ -1,0 +1,675 @@
+[
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": true,
+  "id": "legal-trap-italian",
+  "name_en": "Légal Trap",
+  "name_ar": "فخ ليغال",
+  "opening": "italian",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "d6",
+   "Bc4",
+   "Bg4",
+   "Nc3",
+   "g6",
+   "Nxe5"
+  ],
+  "mistake": "Bxd1",
+  "punishment": [
+   "Bxf7+",
+   "Ke7",
+   "Nd5#"
+  ],
+  "best_defense": "dxe5",
+  "mechanism": [
+   "queen-sacrifice",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "Black grabs the queen with the pinning bishop and forgets that the e5 knight is not really hanging.",
+  "sources": [
+   {
+    "title": "Légal Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/L%C3%A9gal_Trap"
+   }
+  ],
+  "notes": "Original Légal vs Saint Brie order (4...g6 5.Nxe5); 4...h6 also seen."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": true,
+  "id": "legal-trap-italian-h3",
+  "name_en": "Légal Trap (Cheron vs Jeanlose, 3...Nc6 order)",
+  "name_ar": "فخ ليغال (ترتيب 3...Nc6)",
+  "opening": "italian",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "d6",
+   "Nc3",
+   "Bg4",
+   "h3",
+   "Bh5",
+   "Nxe5"
+  ],
+  "mistake": "Bxd1",
+  "punishment": [
+   "Bxf7+",
+   "Ke7",
+   "Nd5#"
+  ],
+  "best_defense": "Nxe5",
+  "mechanism": [
+   "queen-sacrifice",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "The pinned knight seems to leave the queen free to be captured for nothing.",
+  "sources": [
+   {
+    "title": "Légal Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/L%C3%A9gal_Trap"
+   }
+  ],
+  "notes": "Main line of the Wikipedia article: 6.Nxe5 (after 5.h3 Bh5); 6...dxe5 is also fine for Black."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": true,
+  "id": "legal-trap-scotch-gambit",
+  "name_en": "Légal Trap in the Scotch Gambit order (Falkbeer vs NN)",
+  "name_ar": "فخ ليغال بترتيب جامبيت سكوتش",
+  "opening": "italian",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "d4",
+   "exd4",
+   "c3",
+   "dxc3",
+   "Nxc3",
+   "d6",
+   "Bc4",
+   "Bg4",
+   "O-O",
+   "Ne5",
+   "Nxe5"
+  ],
+  "mistake": "Bxd1",
+  "punishment": [
+   "Bxf7+",
+   "Ke7",
+   "Nd5#"
+  ],
+  "best_defense": "dxe5",
+  "mechanism": [
+   "queen-sacrifice",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "Black takes the offered queen without noticing the double-bishop-and-knight mating net.",
+  "sources": [
+   {
+    "title": "Légal Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/L%C3%A9gal_Trap"
+   }
+  ],
+  "notes": "Falkbeer vs NN, Vienna 1847, as quoted in the Wikipedia article. Reaches Italian structure via Scotch Gambit."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": true,
+  "id": "blackburne-shilling-gambit",
+  "name_en": "Blackburne Shilling Gambit",
+  "name_ar": "جامبيت بلاكبيرن شيلينغ",
+  "opening": "italian",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nd4"
+  ],
+  "mistake": "Nxe5",
+  "punishment": [
+   "Qg5",
+   "Nxf7",
+   "Qxg2",
+   "Rf1",
+   "Qxe4+",
+   "Be2",
+   "Nf3#"
+  ],
+  "best_defense": "Nxd4",
+  "mechanism": [
+   "double-attack",
+   "smothered-mate",
+   "premature-queen-attack"
+  ],
+  "reward": "mate",
+  "why_tempting": "White just wins a pawn and Black seems to have blundered the d4 knight.",
+  "sources": [
+   {
+    "title": "Blackburne Shilling Gambit – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blackburne_Shilling_Gambit"
+   }
+  ],
+  "notes": "In the main line 5.Bxf7+! Ke7 6.O-O Qxe5 7.Bxg8 Rxg8 is playable for White; 5.Nxf7?? is the losing move. Safe options: 4.Nxd4, 4.O-O, 4.c3."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": false,
+  "id": "traxler-wilkes-barre",
+  "name_en": "Traxler / Wilkes-Barre Counterattack",
+  "name_ar": "هجوم تراكسلر المضاد (ويلكس-باري)",
+  "opening": "fried-liver",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "Bc5"
+  ],
+  "mistake": "Nxf7",
+  "punishment": [
+   "Bxf2+",
+   "Kf1",
+   "Qe7",
+   "Nxh8",
+   "d5"
+  ],
+  "best_defense": "Bxf7+",
+  "mechanism": [
+   "f7-f2-sacrifice",
+   "development-trap"
+  ],
+  "reward": "attack",
+  "why_tempting": "White wins an exchange and a pawn by capturing f7 and then h8.",
+  "sources": [
+   {
+    "title": "Two Knights Defense – Wikipedia (Traxler section)",
+    "url": "https://en.wikipedia.org/wiki/Two_Knights_Defense"
+   }
+  ],
+  "notes": "Moves from memory of standard theory, not confirmed in the fetched text. Position after 7...d5 is considered very double-edged / roughly equal or better for Black; 5.Bxf7+ Ke7 6.Bb3 is the usual safe choice. VERIFIER: check eval before use as a \"losing\" mistake."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "polerio-ba4-pitfall",
+  "name_en": "Two Knights, Polerio line: 8.Ba4? pitfall",
+  "name_ar": "فخ 8.Ba4 في خط بوليريو",
+  "opening": "fried-liver",
+  "kind": "counter-trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "d5",
+   "exd5",
+   "Na5",
+   "Bb5+",
+   "c6",
+   "dxc6",
+   "bxc6"
+  ],
+  "mistake": "Ba4",
+  "punishment": [
+   "h6",
+   "Nf3",
+   "e4",
+   "Ne5",
+   "Qd4"
+  ],
+  "best_defense": "Be2",
+  "mechanism": [
+   "double-attack",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Keeping the bishop on the a4-e8 diagonal looks active and keeps the pin on c6.",
+  "sources": [
+   {
+    "title": "Two Knights Defense – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Two_Knights_Defense"
+   }
+  ],
+  "notes": "Wikipedia: 8.Ba4? h6 9.Nf3 (9.Nh3 Qd4) e4, knight must go back to g1 or e5; 10.Ne5 Qd4 wins material. After 11.Nxc6 Qxa4 12.Nxa5 Qxa5 Black is a bishop for a pawn up (verify with engine). Trap opening tag: fried-liver (4.Ng5 d5 family)."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "fried-liver-7-kg8",
+  "name_en": "Fried Liver Attack: 7...Kg8? trap",
+  "name_ar": "فخ 7...Kg8 في هجوم الكبد المقلي",
+  "opening": "fried-liver",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nf3",
+   "Nc6",
+   "Bc4",
+   "Nf6",
+   "Ng5",
+   "d5",
+   "exd5",
+   "Nxd5",
+   "Nxf7",
+   "Kxf7",
+   "Qf3+"
+  ],
+  "mistake": "Kg8",
+  "punishment": [
+   "Bxd5+",
+   "Qxd5",
+   "Qxd5+",
+   "Be6",
+   "Qxe6#"
+  ],
+  "best_defense": "Ke6",
+  "mechanism": [
+   "pin",
+   "opening-checkmate"
+  ],
+  "reward": "mate",
+  "why_tempting": "Retreating to g8 looks safe and keeps the king near the corner, but the d5 knight is pinned.",
+  "sources": [
+   {
+    "title": "Fried Liver Attack – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+   }
+  ],
+  "notes": "Wikipedia: 7...Kg8 loses to 8.Bxd5+ with mate in 3. Alternative 8...Be6 9.Bxe6#. Script-checked: both lines are forced mates."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": true,
+  "id": "wurzburger-trap",
+  "name_en": "Würzburger Trap",
+  "name_ar": "فخ فورتسبورغر",
+  "opening": "vienna-gambit",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nc3",
+   "Nf6",
+   "f4",
+   "d5",
+   "fxe5",
+   "Nxe4",
+   "d3"
+  ],
+  "mistake": "Qh4+",
+  "punishment": [
+   "g3",
+   "Nxg3",
+   "Nf3",
+   "Qh5",
+   "Nxd5",
+   "Bg4",
+   "Nf4",
+   "Bxf3",
+   "Nxh5",
+   "Bxd1",
+   "hxg3",
+   "Bxc2",
+   "b3"
+  ],
+  "best_defense": "Bb4",
+  "mechanism": [
+   "queen-trap",
+   "bishop-trap",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "The queen check wins a piece back and seems to leave White in disarray.",
+  "sources": [
+   {
+    "title": "Vienna Game, Würzburger Trap – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vienna_Game,_W%C3%BCrzburger_Trap"
+   }
+  ],
+  "notes": "Wikipedia main line ends 12.b3 and the c2 bishop is trapped (Kd2/Rh2 next). Black can deviate earlier (e.g. 8...Nxh1 is also bad); 5...Nxc3 also avoids it. Some blogs note 5...Qh4+ may actually be playable at engine level; key losing error is later (11...Bxc2)."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "vienna-gambit-3-exf4-4-e5",
+  "name_en": "Vienna Gambit: 3...exf4? 4.e5",
+  "name_ar": "جامبيت فيينا: 3...exf4 ثم 4.e5",
+  "opening": "vienna-gambit",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e5",
+   "Nc3",
+   "Nf6",
+   "f4"
+  ],
+  "mistake": "exf4",
+  "punishment": [
+   "e5",
+   "Ng8"
+  ],
+  "best_defense": "d5",
+  "mechanism": [
+   "development-trap",
+   "material-win"
+  ],
+  "reward": "attack",
+  "why_tempting": "Taking the free f-pawn is the natural reaction to any gambit.",
+  "sources": [
+   {
+    "title": "Vienna Game – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vienna_Game"
+   }
+  ],
+  "notes": "Wikipedia says 3...exf4?! 4.e5 forces the knight back to g8 and White has gained space; 4...Qe7 5.Qe2 Ng8 is worse. Not a forced material win - it is a positional/tempo punishment."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "alapin-2-d6-qa4",
+  "name_en": "Alapin: 2...d6 3.d4 Nf6 4.dxc5 Nxe4?? 5.Qa4+",
+  "name_ar": "ألابين: 4...Nxe4 يخسر حصانًا بـ Qa4+",
+  "opening": "alapin",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "c5",
+   "c3",
+   "d6",
+   "d4",
+   "Nf6",
+   "dxc5"
+  ],
+  "mistake": "Nxe4",
+  "punishment": [
+   "Qa4+",
+   "Bd7",
+   "Qxe4"
+  ],
+  "best_defense": "Nc6",
+  "mechanism": [
+   "double-attack",
+   "royal-fork",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Taking e4 wins a pawn and looks like normal gambit play.",
+  "sources": [
+   {
+    "title": "Sicilian Defence, Alapin Variation – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation"
+   }
+  ],
+  "notes": "Wikipedia: 4...Nxe4?? loses immediately to 5.Qa4+. Also 5...Nc6 6.Qxe4 / 5...Qd7 6.Qxe4. After Qxe4 White also attacks c5 pawn recapture ...dxc5 gives Black 2 pawns for the piece."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": false,
+  "id": "alapin-szabo-barcza-trap",
+  "name_en": "Alapin: Szabo-Barcza trap (5.Bc4 e6 6.Qxd4 Nc6 7.Qe4 d6? 8.Bxd5)",
+  "name_ar": "ألابين: فخ سابو-باركزا",
+  "opening": "alapin",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "c5",
+   "c3",
+   "Nf6",
+   "e5",
+   "Nd5",
+   "d4",
+   "cxd4",
+   "Bc4",
+   "e6",
+   "Qxd4",
+   "Nc6",
+   "Qe4"
+  ],
+  "mistake": "d6",
+  "punishment": [
+   "Bxd5",
+   "exd5",
+   "Qxd5"
+  ],
+  "best_defense": "Nb6",
+  "mechanism": [
+   "pin",
+   "removing-the-defender",
+   "material-win"
+  ],
+  "reward": "pawn",
+  "why_tempting": "Developing the natural ...d6 hits e5, but it removes the guard of the d5 knight.",
+  "sources": [
+   {
+    "title": "chessbio.com: Sicilian Alapin 2...Nf6 3.e5 Nd5 5.Bc4 (found via search, page not opened)",
+    "url": "https://chessbio.com/term/sicilian: alapin, 2...nf6, 5.bc4"
+   }
+  ],
+  "notes": "From search-result snippet only (trap named Szabo-Barcza in that snippet). Move order 4.d4 cxd4 5.Bc4 e6 6.Qxd4 Nc6 7.Qe4. Black best defense uncertain (Nb6 is typical). Reward is pawn + initiative, so engine may rate it only modest."
+ },
+ {
+  "student": "white",
+  "named": true,
+  "source_checked": false,
+  "id": "french-advance-milner-barry-qxd4",
+  "name_en": "French Advance: Qxd4?? Bb5+ (Milner-Barry-type trap)",
+  "name_ar": "فرنسي المتقدم: ...Qxd4 ثم Bb5+ يصيد الوزير",
+  "opening": "french-advance",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e6",
+   "d4",
+   "d5",
+   "e5",
+   "c5",
+   "c3",
+   "Nc6",
+   "Nf3",
+   "Qb6",
+   "Bd3",
+   "cxd4",
+   "cxd4",
+   "Nxd4",
+   "Nxd4"
+  ],
+  "mistake": "Qxd4",
+  "punishment": [
+   "Bb5+",
+   "Bd7",
+   "Bxd7+",
+   "Kxd7",
+   "Qxd4"
+  ],
+  "best_defense": null,
+  "mechanism": [
+   "discovered-attack",
+   "queen-sacrifice",
+   "material-win"
+  ],
+  "reward": "queen",
+  "why_tempting": "Black has won a knight and recaptures with the queen, forgetting the bishop on d3 shields the d-file.",
+  "sources": [
+   {
+    "title": "French Defence – Wikipedia (Advance, Milner-Barry Gambit)",
+    "url": "https://en.wikipedia.org/wiki/French_Defence"
+   }
+  ],
+  "notes": "The Nxd4/Qxd4/Bb5+ idea is widely cited (Exeter Chess Club guide mentions 7...Nxd4 8 Nxd4 Qxd4 9 Bb5+ in the 5...cxd4 6.cxd4 Bd7 order); this exact Qb6 move order is my own transposition - VERIFIER please check engine eval of 8.Nxd4 Qxd4 9.Bb5+ and what Black does instead of 8...Qxd4 (e.g. 8...Bc5 / 8...Qxb2 9.Nb5)."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "french-advance-g4-trap-prusikin",
+  "name_en": "French Advance: 9...O-O? 10.g4! (ChessBase trap 1)",
+  "name_ar": "فرنسي المتقدم: 9...O-O يتبعها 10.g4",
+  "opening": "french-advance",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e6",
+   "d4",
+   "d5",
+   "e5",
+   "c5",
+   "c3",
+   "Nc6",
+   "Nf3",
+   "Nge7",
+   "Na3",
+   "cxd4",
+   "cxd4",
+   "Nf5",
+   "Nc2",
+   "Be7",
+   "Bd3"
+  ],
+  "mistake": "O-O",
+  "punishment": [
+   "g4",
+   "Nh4",
+   "Nxh4",
+   "Bxh4"
+  ],
+  "best_defense": null,
+  "mechanism": [
+   "development-trap",
+   "castling-trap"
+  ],
+  "reward": "attack",
+  "why_tempting": "Castling looks like routine development, but the f5 knight is attacked and kingside is loosened.",
+  "sources": [
+   {
+    "title": "Traps in the French Advance Variation – ChessBase Magazine 28",
+    "url": "https://en.chessbase.com/post/new-chessbase-magazine-28"
+   }
+  ],
+  "notes": "Source gives only 10.g4! with \"decisive advantage\" after 10...Nh4 and 10...Nh6; follow-up beyond 11...Bxh4 is not in the source (my addition, verify). Best defense not stated in fetched text."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": true,
+  "id": "french-advance-b4-trap-prusikin",
+  "name_en": "French Advance: 6...Bb5? 7.dxc5 Bxc5? 8.b4 (ChessBase trap 2)",
+  "name_ar": "فرنسي المتقدم: فخ b4 ضد الفيل",
+  "opening": "french-advance",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "e6",
+   "d4",
+   "d5",
+   "e5",
+   "c5",
+   "c3",
+   "Bd7",
+   "Nf3",
+   "Qb6",
+   "Bd3",
+   "Bb5",
+   "dxc5"
+  ],
+  "mistake": "Bxc5",
+  "punishment": [
+   "b4",
+   "Bxd3",
+   "bxc5",
+   "Qxc5",
+   "Qxd3"
+  ],
+  "best_defense": "Qxc5",
+  "mechanism": [
+   "double-attack",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Recapturing c5 keeps material level and the bishop seems safe.",
+  "sources": [
+   {
+    "title": "Traps in the French Advance Variation – ChessBase Magazine 28",
+    "url": "https://en.chessbase.com/post/new-chessbase-magazine-28"
+   }
+  ],
+  "notes": "Source lists only the move sequence up to 8.b4 and does not say which Black move is the error; mistake/punishment split and best_defense are my reading - VERIFY with engine (8...Bxb4 9.cxb4 Qxb4+ may give Black counterplay)."
+ },
+ {
+  "student": "white",
+  "named": false,
+  "source_checked": false,
+  "id": "caro-advance-tal-h4-e6-g4",
+  "name_en": "Caro-Kann Advance, Tal: 4.h4 e6?? 5.g4",
+  "name_ar": "كارو-كان المتقدم: 4.h4 e6 ثم 5.g4 تصيد الفيل",
+  "opening": "caro-advance",
+  "kind": "trap",
+  "setup": [
+   "e4",
+   "c6",
+   "d4",
+   "d5",
+   "e5",
+   "Bf5",
+   "h4"
+  ],
+  "mistake": "e6",
+  "punishment": [
+   "g4",
+   "Bg6",
+   "h5",
+   "Bxc2",
+   "Qxc2"
+  ],
+  "best_defense": "h6",
+  "mechanism": [
+   "bishop-trap",
+   "material-win"
+  ],
+  "reward": "piece",
+  "why_tempting": "Playing ...e6 is the standard Caro-Kann/French set-up move, so it feels automatic.",
+  "sources": [
+   {
+    "title": "Caro–Kann Defence – Wikipedia (Tal Variation, 4.h4)",
+    "url": "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence"
+   }
+  ],
+  "notes": "Idea of 4.h4 is threatening g4 trapping the bishop (confirmed in a chess.com blog snippet that 4...h6 is the main answer); exact punishment line is my analysis - 5...Bxg4 6.Qxg4, 5...Be4 6.f3. VERIFIER please confirm engine eval."
+ }
+]

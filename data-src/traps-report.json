@@ -1,0 +1,232 @@
+{
+ "dropped": [
+  {
+   "course": "fried-liver",
+   "mistake": "Qe4",
+   "why": [
+    "engine analysis missing"
+   ]
+  },
+  {
+   "course": "italian",
+   "mistake": "O-O",
+   "why": [
+    "a real but small error: it costs 103 cp and leaves the trapper at 79 cp"
+   ]
+  },
+  {
+   "course": "italian",
+   "mistake": "O-O-O",
+   "why": [
+    "a real but small error: it costs 108 cp and leaves the trapper at 50 cp"
+   ]
+  },
+  {
+   "course": "italian",
+   "mistake": "Qg5",
+   "why": [
+    "a real but small error: it costs 106 cp and leaves the trapper at -47 cp"
+   ]
+  },
+  {
+   "course": "london",
+   "mistake": "dxe4",
+   "why": [
+    "a real but small error: it costs 123 cp and leaves the trapper at -66 cp"
+   ]
+  },
+  {
+   "course": "sicilian",
+   "mistake": "e5",
+   "why": [
+    "a real but small error: it costs 144 cp and leaves the trapper at 58 cp"
+   ]
+  },
+  {
+   "course": "caro-kann",
+   "mistake": "c5",
+   "why": [
+    "a real but small error: it costs 110 cp and leaves the trapper at 65 cp"
+   ]
+  },
+  {
+   "course": "caro-kann",
+   "mistake": "Neg5",
+   "why": [
+    "a real but small error: it costs 112 cp and leaves the trapper at 74 cp"
+   ]
+  },
+  {
+   "course": "caro-kann",
+   "mistake": "d4",
+   "why": [
+    "a real but small error: it costs 102 cp and leaves the trapper at 66 cp"
+   ]
+  },
+  {
+   "course": "caro-kann",
+   "mistake": "d4",
+   "why": [
+    "a real but small error: it costs 126 cp and leaves the trapper at 82 cp"
+   ]
+  },
+  {
+   "course": "caro-kann",
+   "mistake": "Nc3",
+   "why": [
+    "a real but small error: it costs 121 cp and leaves the trapper at 92 cp"
+   ]
+  },
+  {
+   "course": "french",
+   "mistake": "dxc5",
+   "why": [
+    "a real but small error: it costs 118 cp and leaves the trapper at 68 cp"
+   ]
+  },
+  {
+   "course": "french",
+   "mistake": "Be3",
+   "why": [
+    "a real but small error: it costs 117 cp and leaves the trapper at 49 cp"
+   ]
+  },
+  {
+   "course": "kings-indian",
+   "mistake": "e5",
+   "why": [
+    "a real but small error: it costs 104 cp and leaves the trapper at 69 cp"
+   ]
+  },
+  {
+   "course": "vienna-gambit",
+   "mistake": "d4",
+   "why": [
+    "a real but small error: it costs 110 cp and leaves the trapper at 86 cp"
+   ]
+  },
+  {
+   "course": "vienna-gambit",
+   "mistake": "Bd7",
+   "why": [
+    "a real but small error: it costs 194 cp and leaves the trapper at 97 cp"
+   ]
+  },
+  {
+   "course": "vienna-gambit",
+   "mistake": "Qe4+",
+   "why": [
+    "a real but small error: it costs 105 cp and leaves the trapper at 63 cp"
+   ]
+  },
+  {
+   "course": "caro-advance",
+   "mistake": "Qa5",
+   "why": [
+    "a real but small error: it costs 117 cp and leaves the trapper at 76 cp"
+   ]
+  },
+  {
+   "course": "polerio",
+   "mistake": "c3",
+   "why": [
+    "a real but small error: it costs 121 cp and leaves the trapper at 92 cp"
+   ]
+  },
+  {
+   "course": "polerio",
+   "mistake": "Ng3",
+   "why": [
+    "a real but small error: it costs 107 cp and leaves the trapper at 29 cp"
+   ]
+  },
+  {
+   "course": "budapest",
+   "mistake": "d5",
+   "why": [
+    "a real but small error: it costs 105 cp and leaves the trapper at 36 cp"
+   ]
+  },
+  {
+   "course": "budapest",
+   "mistake": "Nf3",
+   "why": [
+    "a real but small error: it costs 109 cp and leaves the trapper at 40 cp"
+   ]
+  },
+  {
+   "course": "budapest",
+   "mistake": "f4",
+   "why": [
+    "a real but small error: it costs 156 cp and leaves the trapper at 72 cp"
+   ]
+  },
+  {
+   "course": "budapest",
+   "mistake": "Bd3",
+   "why": [
+    "a real but small error: it costs 183 cp and leaves the trapper at 92 cp"
+   ]
+  },
+  {
+   "course": "budapest",
+   "mistake": "Qd4",
+   "why": [
+    "a real but small error: it costs 112 cp and leaves the trapper at -16 cp"
+   ]
+  },
+  {
+   "course": "budapest",
+   "mistake": "exd6",
+   "why": [
+    "a real but small error: it costs 131 cp and leaves the trapper at -60 cp"
+   ]
+  }
+ ],
+ "counts": {
+  "total": 168,
+  "byKind": {
+   "trap": 51,
+   "counter": 54,
+   "mistake": 63
+  },
+  "byStatus": {
+   "verified": 159,
+   "weak": 7,
+   "refuted": 2
+  },
+  "byTier": {
+   "S": 10,
+   "B": 38,
+   "null": 58,
+   "A": 56,
+   "C": 4,
+   "R": 2
+  },
+  "byCourse": {
+   "fried-liver": 54,
+   "italian": 15,
+   "caro-kann": 9,
+   "french-advance": 11,
+   "ruy-lopez": 6,
+   "vienna-gambit": 25,
+   "sicilian": 4,
+   "caro-advance": 6,
+   "budapest": 6,
+   "alapin": 3,
+   "polerio": 10,
+   "london": 4,
+   "queens-gambit": 4,
+   "english": 6,
+   "kings-indian": 2,
+   "french": 2,
+   "slav": 1
+  },
+  "byOrigin": {
+   "mined": 130,
+   "documented": 32,
+   "documented+mined": 6
+  }
+ },
+ "staleText": []
+}

@@ -1,0 +1,207 @@
+{
+ "rule": "published only if verified with chess.js and Stockfish 18 depth 18: student value >= +200 cp (or mate), card answer loses <= 50 cp",
+ "input": {
+  "fork": 252,
+  "mate": 111
+ },
+ "published": {
+  "fork": 227,
+  "mate": 111
+ },
+ "dropped": {
+  "fork": 25,
+  "mate": 0
+ },
+ "reasons": {
+  "gain-not-positive": {
+   "fork": 9,
+   "mate": 0
+  },
+  "engine-answer-loss": {
+   "fork": 10,
+   "mate": 0
+  },
+  "engine-value-low": {
+   "fork": 6,
+   "mate": 0
+  }
+ },
+ "extraAnswersRemovedByEngine": 0,
+ "extraAnswersRemovedByGain": 0,
+ "extraAcceptedAnswers": 4,
+ "duplicatePositions": 0,
+ "bySlug": {
+  "alapin": 11,
+  "anti-london": 23,
+  "budapest": 26,
+  "caro-advance": 11,
+  "caro-kann": 21,
+  "english": 4,
+  "french": 18,
+  "french-advance": 34,
+  "fried-liver": 55,
+  "italian": 25,
+  "kings-indian": 2,
+  "london": 15,
+  "nimzo-indian": 2,
+  "polerio": 16,
+  "queens-gambit": 13,
+  "ruy-lopez": 14,
+  "sicilian": 11,
+  "slav": 9,
+  "vienna-gambit": 28
+ },
+ "bytes": 158906,
+ "droppedList": [
+  {
+   "id": "fork-8539edcf02e0545cc53f",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxd3+"
+  },
+  {
+   "id": "fork-fc2066c0282590fa81c7",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxd7+"
+  },
+  {
+   "id": "fork-3b4162949fb12d746321",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxd7+"
+  },
+  {
+   "id": "fork-5541c5c67ecd464954bd",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxe6+"
+  },
+  {
+   "id": "fork-a1b01b8979c0516f2cee",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxf3+"
+  },
+  {
+   "id": "fork-7a135392f47d5767dea6",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxf3+"
+  },
+  {
+   "id": "fork-06dd6045ba88f17baf12",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxe2+"
+  },
+  {
+   "id": "fork-5b0e9547e2a0e27d7ac7",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxe2+"
+  },
+  {
+   "id": "fork-87cce8361f71fb7ce169",
+   "kind": "fork",
+   "reason": "gain-not-positive",
+   "detail": "Nxe2+"
+  },
+  {
+   "id": "fork-57bd50d97e9a85aecc53",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "500 cp"
+  },
+  {
+   "id": "fork-dcfea69c619acc101b33",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "97862 cp"
+  },
+  {
+   "id": "fork-622faebf51deb60a1e26",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "97737 cp"
+  },
+  {
+   "id": "fork-780ffcdca5b610cc5078",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "84 cp"
+  },
+  {
+   "id": "fork-13e4078d53e1f57eaefc",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "52 cp"
+  },
+  {
+   "id": "fork-68b4919f16d274f5eca8",
+   "kind": "fork",
+   "reason": "engine-value-low",
+   "detail": "165 cp for the student"
+  },
+  {
+   "id": "fork-ba1646b78e16055206f6",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "99 cp"
+  },
+  {
+   "id": "fork-400c9a22ce6ead78a037",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "98 cp"
+  },
+  {
+   "id": "fork-28f22b1738c96a85b7c4",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "175 cp"
+  },
+  {
+   "id": "fork-0155712f350640a69a28",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "79 cp"
+  },
+  {
+   "id": "fork-4968ab592e1b48eed84e",
+   "kind": "fork",
+   "reason": "engine-answer-loss",
+   "detail": "127 cp"
+  },
+  {
+   "id": "fork-b18ba6001b0cbd5b6056",
+   "kind": "fork",
+   "reason": "engine-value-low",
+   "detail": "-320 cp for the student"
+  },
+  {
+   "id": "fork-d1551df9161b05b223a4",
+   "kind": "fork",
+   "reason": "engine-value-low",
+   "detail": "-61 cp for the student"
+  },
+  {
+   "id": "fork-d19dd1c9be1bc1de39f0",
+   "kind": "fork",
+   "reason": "engine-value-low",
+   "detail": "-418 cp for the student"
+  },
+  {
+   "id": "fork-4b79d65364c483d8c408",
+   "kind": "fork",
+   "reason": "engine-value-low",
+   "detail": "-489 cp for the student"
+  },
+  {
+   "id": "fork-26780d8fa9587ca096db",
+   "kind": "fork",
+   "reason": "engine-value-low",
+   "detail": "134 cp for the student"
+  }
+ ]
+}

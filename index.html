@@ -4,92 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101019">
-<title>نقلة | تعلّم افتتاحيات الشطرنج</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="academy.css">
+<meta name="description" content="نقلة — أكاديمية لتعلّم افتتاحيات الشطرنج بالعربي: نظرية موثّقة بالمحرك، فخاخ، تدريب وحفظ.">
+<title>نقلة | أكاديمية افتتاحيات الشطرنج</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%279%27 fill=%27%23101019%27/%3E%3Cpath fill=%27%23b19aff%27 d=%27M7 34h27v4H7zm2-3c0-9 13-9 13-18l-6 7-7 3-5-6L17 4l1-4 5 5c10 2 11 15 10 26Z%27/%3E%3C/svg%3E">
+<link rel="preload" href="700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/main.js">
 </head>
 <body>
-<header><div class="wrap bar">
-<strong class="brand"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M7 34h27v4H7zm2-3c0-9 13-9 13-18l-6 7-7 3-5-6L17 4l1-4 5 5c10 2 11 15 10 26Z"/><circle cx="15" cy="12" r="1.7" fill="#171520"/></svg>نقلة</strong>
-<nav aria-label="أقسام الأكاديمية">
-<button id="home">الرئيسية</button>
-<button id="library" data-icon="book">الافتتاحيات</button>
-<button id="traps" data-icon="target">موسوعة الفخاخ</button>
-<button id="train">التدريب</button>
-<button id="analysis">التحليل</button>
-<button id="mixed">اختبار شامل</button>
-<button id="quiz">مراجعة اليوم</button>
-<button id="games">مبارياتي</button>
-<button id="stats" data-icon="chart">تقدّمي</button>
-</nav>
-<button id="help" data-icon="help" aria-label="طريقة اللعب"></button>
-</div></header>
-<main class="wrap">
-<div class="daily"><button id="today" data-icon="chart"></button><button id="review" data-icon="shuffle"></button></div>
-<div class="heading"><div><div class="eyebrow" id="english" dir="ltr"></div><h1 id="title"></h1></div><button id="change" data-icon="grid">تغيير الافتتاح</button></div>
-<div class="selector">
- <div class="row"><label for="line" id="lineLabel">المسار التدريبي</label><button id="browse" data-icon="book">بحث المسارات</button></div>
- <div class="picker">
-  <select id="line"></select>
-  <div id="extra">
-   <button id="prevLine" data-icon="right" aria-label="المسار السابق" title="المسار السابق"></button>
-   <button id="nextLine" data-icon="left" aria-label="المسار التالي" title="المسار التالي"></button>
-   <button id="star" aria-label="تبديل المفضلة" title="المفضلة">☆</button>
-   <button id="courseTraps" data-icon="target">فخاخ الافتتاح</button>
-  </div>
- </div>
-</div>
-<div class="layout">
-<section class="game">
-<div class="boardbox"><div id="board" dir="ltr"></div><svg id="arrow" viewBox="0 0 800 800"></svg></div>
-<div class="controls">
-<button id="restart" data-icon="restart" title="من البداية" aria-label="من البداية"></button>
-<button id="prev" data-icon="right">السابق</button>
-<button id="next">التالي</button>
-<button id="flip" data-icon="flip" title="قلب الرقعة" aria-label="قلب الرقعة"></button>
-</div></section>
-<section class="panel">
-<div class="tabs"><button data-icon="book">تعلّم</button><button data-icon="target">تدرّب</button><button data-icon="medal">اختبار</button></div>
-<div class="body">
-<div id="evidence"></div>
-<div class="row"><strong id="turn"></strong><span id="counter"></span></div><progress id="progress"></progress>
-<div class="coach" aria-live="polite"><div class="row"><b id="action"></b><span id="san" dir="ltr"></span></div><p id="reason"></p></div>
-<div id="endPlan" hidden></div>
-<div class="memory"><strong data-icon="bulb">مفتاح الحفظ</strong><p id="cue"></p></div>
-<div class="row" id="drillTools"><button id="drill" data-icon="target">تدرّب من موقف حاسم</button><button id="info">الخطة والمستوى</button></div>
-<div class="row"><b>تسلسل النقلات</b><button id="guide" data-icon="eye"></button></div>
-<div id="moves" dir="ltr"></div>
-<div id="options" hidden></div>
-<div class="row tools"><button id="branch" data-icon="branch">نقطة التفرّع</button><button id="random" data-icon="shuffle">مسار عشوائي</button></div>
-<div class="actions" id="lessonTools">
-<button id="continue" class="primary">العب من هون</button>
-<button id="eval">التقييم</button>
-<button id="threat">⇢ الأخذ القانوني</button>
-<button id="savePosition">حفظ الموقف</button>
-<button id="full">ملء الشاشة</button>
-</div>
-<div id="visionHost"></div><div id="evalText" aria-live="polite"></div>
-</div></section>
-<section id="lab" aria-label="التدريب والتحليل"></section>
-</div>
-<details id="details"><summary>الخطة وشرح كل نقلة</summary><div id="story"></div></details>
-<footer id="save"></footer>
-</main>
-<dialog><div class="row"><h2 id="modalTitle"></h2><button id="close" data-icon="close" aria-label="إغلاق"></button></div><div id="content"></div></dialog>
-<script src="vendor/chess.js"></script>
-<script src="data/catalog.js"></script>
-
-<script src="pieces.js"></script>
-<script src="rules.js"></script>
-<script src="vision.js"></script>
-<script src="analysis.js"></script>
-<script src="coach.js"></script>
-<script src="app.js"></script>
-<script src="review.js"></script>
-<script src="memory.js"></script>
-<script src="lab.js"></script>
-<script src="tactics.js"></script>
-<script src="exam.js"></script>
-<script src="academy.js"></script>
+<a class="skip" href="#view">انتقل إلى المحتوى</a>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="نقلة — الرئيسية">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M7 34h27v4H7zm2-3c0-9 13-9 13-18l-6 7-7 3-5-6L17 4l1-4 5 5c10 2 11 15 10 26Z"/><circle cx="15" cy="12" r="1.7" fill="#171520"/></svg>
+    <span>نقلة</span>
+  </a>
+  <nav class="topnav" id="topnav" aria-label="الأقسام"></nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar" aria-label="الأقسام الرئيسية"></nav>
+<noscript><p class="noscript">نقلة بحاجة لتفعيل JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,38 @@
+{
+ "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+ "month": "2026-11",
+ "compressedBytesRead": 3000000000,
+ "why": "range fully read; trailing partial frame of 1712922 bytes discarded",
+ "gamesSeen": 9167236,
+ "gamesKept": 5846027,
+ "skipped": {
+  "speed": 3295890,
+  "elo": 0,
+  "short": 25275
+ },
+ "plies": 32,
+ "retrieved": "2026-12-15T05:38:21.344Z",
+ "seconds": 1588,
+ "gamesWalked": 5846027,
+ "buckets": [
+  0,
+  1000,
+  1200,
+  1400,
+  1600,
+  1800,
+  2000,
+  2200
+ ],
+ "speeds": {
+  "b": "blitz",
+  "r": "rapid",
+  "c": "classical"
+ },
+ "bucketing": "mover's own rating at game start; lower bound of band",
+ "baseNodes": 5888,
+ "promotedNodes": 5241,
+ "minDeparture": 40,
+ "minShare": 0.02,
+ "positionsWithData": 9500
+}

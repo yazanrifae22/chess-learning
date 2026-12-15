@@ -1,0 +1,624 @@
+{
+ "version": "2026.12.15-1",
+ "built": "2026-12-15",
+ "engine": {
+  "name": "Stockfish 18",
+  "build": "official sf_18 windows-x86-64-avx2",
+  "threads": 1,
+  "hashMb": 64,
+  "multipv": 4,
+  "depthHistogram": {
+   "18": 4714,
+   "22": 2306,
+   "26": 12
+  },
+  "perspective": "white"
+ },
+ "stats": {
+  "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+  "month": "2026-11",
+  "compressedBytesRead": 3000000000,
+  "why": "range fully read; trailing partial frame of 1712922 bytes discarded",
+  "gamesSeen": 9167236,
+  "gamesKept": 5846027,
+  "skipped": {
+   "speed": 3295890,
+   "elo": 0,
+   "short": 25275
+  },
+  "plies": 32,
+  "retrieved": "2026-12-15T05:38:21.344Z",
+  "seconds": 1588,
+  "gamesWalked": 5846027,
+  "buckets": [
+   0,
+   1000,
+   1200,
+   1400,
+   1600,
+   1800,
+   2000,
+   2200
+  ],
+  "speeds": {
+   "b": "blitz",
+   "r": "rapid",
+   "c": "classical"
+  },
+  "bucketing": "mover's own rating at game start; lower bound of band",
+  "baseNodes": 5888,
+  "promotedNodes": 5241,
+  "minDeparture": 40,
+  "minShare": 0.02,
+  "positionsWithData": 9500
+ },
+ "bands": [
+  1000,
+  1200,
+  1400,
+  1600,
+  1800,
+  2000
+ ],
+ "courses": [
+  {
+   "slug": "fried-liver",
+   "name": "هجوم الكبد المقلي",
+   "en": "Fried Liver Attack",
+   "color": "w",
+   "core": true,
+   "order": 0,
+   "legacy": 0,
+   "cue": "راقب ردّ الأسود قبل التضحية على f7.",
+   "rating": [
+    3,
+    5
+   ],
+   "lines": 46,
+   "verified": 46,
+   "review": 0,
+   "unverified": 0,
+   "positions": 448,
+   "groups": [
+    "Fried Liver",
+    "Polerio / c6",
+    "Polerio / Bd7",
+    "Fritz",
+    "Ulvestad",
+    "Traxler",
+    "Ponziani-Steinitz"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 54,
+   "bytes": 301118,
+   "statBytes": 63128
+  },
+  {
+   "slug": "vienna-gambit",
+   "name": "غامبيت فيينا",
+   "en": "Vienna Gambit",
+   "color": "w",
+   "core": true,
+   "order": 1,
+   "legacy": 11,
+   "cue": "ادفع f4 بعد Nc3 وNf6. راقب ردّ الأسود قبل أن تختار أي بيدق يتحرّك.",
+   "rating": [
+    3,
+    5
+   ],
+   "lines": 50,
+   "verified": 44,
+   "review": 6,
+   "unverified": 0,
+   "positions": 582,
+   "groups": [
+    "هجوم الوزير",
+    "تطوير الحصان",
+    "طرد الحصان",
+    "الأخذ على d5",
+    "قبول الغامبيت",
+    "الدفاع الهادئ",
+    "الأحصنة الأربعة"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 25,
+   "bytes": 352554,
+   "statBytes": 50631
+  },
+  {
+   "slug": "alapin",
+   "name": "الصقلي · ألابين",
+   "en": "Sicilian Alapin",
+   "color": "w",
+   "core": true,
+   "order": 2,
+   "legacy": 12,
+   "cue": "ابدأ بـ c3 لبناء مركز ببيدقين. إذا هاجم الحصان e4، ادفعه إلى e5.",
+   "rating": [
+    4,
+    3
+   ],
+   "lines": 60,
+   "verified": 60,
+   "review": 0,
+   "unverified": 0,
+   "positions": 528,
+   "groups": [
+    "مطاردة الحصان",
+    "الضربة المباشرة",
+    "بنية فرنسية",
+    "ضد الفيانكيتو"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 3,
+   "bytes": 332180,
+   "statBytes": 55224
+  },
+  {
+   "slug": "french-advance",
+   "name": "الفرنسي · التقدّم",
+   "en": "French Advance",
+   "color": "w",
+   "core": true,
+   "order": 3,
+   "legacy": 13,
+   "cue": "بيدق e5 يكسب مساحة. بيدق d4 هو القاعدة التي يجب حمايتها أولًا.",
+   "rating": [
+    3,
+    4
+   ],
+   "lines": 45,
+   "verified": 45,
+   "review": 0,
+   "unverified": 0,
+   "positions": 386,
+   "groups": [
+    "التوسّع على الجناح",
+    "فيل الهجوم",
+    "تأمين الملك",
+    "تأخير خروج الوزير",
+    "الوزير المبكر"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 11,
+   "bytes": 249082,
+   "statBytes": 67549
+  },
+  {
+   "slug": "caro-advance",
+   "name": "كارو كان · التقدّم",
+   "en": "Caro-Kann Advance",
+   "color": "w",
+   "core": true,
+   "order": 4,
+   "legacy": 14,
+   "cue": "اكسب مساحة ببيدق e5 ثم قرّر هل تهاجم الفيل أم تسرع بالتطوير.",
+   "rating": [
+    3,
+    4
+   ],
+   "lines": 50,
+   "verified": 49,
+   "review": 1,
+   "unverified": 0,
+   "positions": 573,
+   "groups": [
+    "النظام القصير",
+    "هجوم فان دير فيل",
+    "هجوم تال",
+    "الضربة الفورية",
+    "تثبيت القاعدة"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 6,
+   "bytes": 348087,
+   "statBytes": 59347
+  },
+  {
+   "slug": "caro-kann",
+   "name": "دفاع كارو كان",
+   "en": "Caro-Kann Defense",
+   "color": "b",
+   "core": true,
+   "order": 5,
+   "legacy": 7,
+   "cue": "حضّر d5 ببيدق c وحاول إخراج فيل c8 قبل إغلاق طريقه.",
+   "rating": [
+    4,
+    3
+   ],
+   "lines": 100,
+   "verified": 100,
+   "review": 0,
+   "unverified": 0,
+   "positions": 1174,
+   "groups": [
+    "الكلاسيكي",
+    "ضد التقدّم",
+    "هجوم مضاد مبكر",
+    "التبادل",
+    "بانوف",
+    "كاربوف",
+    "التبادل على f6",
+    "الحصانان",
+    "بانوف المسرّع"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 9,
+   "bytes": 691764,
+   "statBytes": 201918
+  },
+  {
+   "slug": "slav",
+   "name": "الدفاع السلافي",
+   "en": "Slav Defense",
+   "color": "b",
+   "core": true,
+   "order": 6,
+   "legacy": 15,
+   "cue": "احمِ d5 ببيدق c6 واترك فيل c8 حرًا. راقب توقيت الأخذ على c4.",
+   "rating": [
+    4,
+    3
+   ],
+   "lines": 80,
+   "verified": 79,
+   "review": 1,
+   "unverified": 0,
+   "positions": 698,
+   "groups": [
+    "السلافي الرئيسي",
+    "التبادل",
+    "تشيـبانينكو",
+    "بدائل بعد الأخذ",
+    "مرونة الترتيب"
+   ],
+   "first": [
+    "d4"
+   ],
+   "traps": 1,
+   "bytes": 436923,
+   "statBytes": 50714
+  },
+  {
+   "slug": "polerio",
+   "name": "دفاع بوليريو",
+   "en": "Polerio Defense",
+   "color": "b",
+   "core": true,
+   "order": 7,
+   "legacy": 16,
+   "cue": "بعد exd5 هاجم الفيل بحصان الطرف Na5 بدل استرداد البيدق بالحصان الآخر.",
+   "rating": [
+    2,
+    4
+   ],
+   "lines": 35,
+   "verified": 30,
+   "review": 5,
+   "unverified": 0,
+   "positions": 289,
+   "groups": [
+    "مطاردة الحصان",
+    "مواجهة الوزير",
+    "صدّ الكشّ بالفيل",
+    "الدفاع الهادئ"
+   ],
+   "first": [
+    "e4"
+   ],
+   "traps": 10,
+   "bytes": 198389,
+   "statBytes": 51960
+  },
+  {
+   "slug": "anti-london",
+   "name": "ضد نظام لندن",
+   "en": "Anti-London",
+   "color": "b",
+   "core": true,
+   "order": 8,
+   "legacy": 17,
+   "cue": "تعرّف على خروج فيل f4. هاجم d4 أو نافس الفيل على قطره قبل اكتمال المثلث.",
+   "rating": [
+    3,
+    4
+   ],
+   "lines": 40,
+   "verified": 40,
+   "review": 0,
+   "unverified": 0,
+   "positions": 372,
+   "groups": [
+    "بنية e6",
+    "فيل القطر الطويل"
+   ],
+   "first": [
+    "d4"
+   ],
+   "traps": 0,
+   "bytes": 230334,
+   "statBytes": 73319
+  },
+  {
+   "slug": "budapest",
+   "name": "غامبيت بودابست",
+   "en": "Budapest Gambit",
+   "color": "b",
+   "core": true,
+   "order": 9,
+   "legacy": 18,
+   "cue": "بعد d4 وc4 فاجئ الوسط بدفعة e5. بعد الأخذ طوّر قطعك مع تهديد البيدق.",
+   "rating": [
+    2,
+    5
+   ],
+   "lines": 40,
+   "verified": 39,
+   "review": 1,
+   "unverified": 0,
+   "positions": 370,
+   "groups": [
+    "دفاع روبنشتاين",
+    "دفاع أدلر",
+    "هجوم أليخين",
+    "فاجاروفيتش"
+   ],
+   "first": [
+    "d4"
+   ],
+   "traps": 6,
+   "bytes": 223358,
+   "statBytes": 34155
+  },
+  {
+   "slug": "italian",
+   "name": "الافتتاح الإيطالي",
+   "en": "Italian Game",
+   "color": "w",
+   "core": false,
+   "order": 10,
+   "legacy": 1,
+   "cue": "فيل على c4، عين على f7، ثم افتح الوسط.",
+   "rating": [
+    4,
+    4
+   ],
+   "lines": 9,
+   "verified": 8,
+   "review": 1,
+   "unverified": 0,
+   "positions": 206,
+   "groups": [],
+   "first": [
+    "e4"
+   ],
+   "traps": 15,
+   "bytes": 113994,
+   "statBytes": 98247
+  },
+  {
+   "slug": "ruy-lopez",
+   "name": "الافتتاح الإسباني",
+   "en": "Ruy Lopez",
+   "color": "w",
+   "core": false,
+   "order": 11,
+   "legacy": 2,
+   "cue": "اضغط على حارس e5 بالفيل، ثم حضّر d4.",
+   "rating": [
+    3,
+    3
+   ],
+   "lines": 9,
+   "verified": 9,
+   "review": 0,
+   "unverified": 0,
+   "positions": 164,
+   "groups": [],
+   "first": [
+    "e4"
+   ],
+   "traps": 6,
+   "bytes": 91478,
+   "statBytes": 59674
+  },
+  {
+   "slug": "queens-gambit",
+   "name": "غامبيت الوزير",
+   "en": "Queen’s Gambit",
+   "color": "w",
+   "core": false,
+   "order": 12,
+   "legacy": 3,
+   "cue": "اعرض بيدق الجناح لتزيح بيدق الوسط.",
+   "rating": [
+    3,
+    3
+   ],
+   "lines": 9,
+   "verified": 8,
+   "review": 1,
+   "unverified": 0,
+   "positions": 250,
+   "groups": [],
+   "first": [
+    "d4"
+   ],
+   "traps": 4,
+   "bytes": 130578,
+   "statBytes": 110839
+  },
+  {
+   "slug": "london",
+   "name": "نظام لندن",
+   "en": "London System",
+   "color": "w",
+   "core": false,
+   "order": 13,
+   "legacy": 4,
+   "cue": "الفيل أولًا، ثم مثلث البيادق c3 وd4 وe3.",
+   "rating": [
+    5,
+    3
+   ],
+   "lines": 9,
+   "verified": 5,
+   "review": 4,
+   "unverified": 0,
+   "positions": 197,
+   "groups": [],
+   "first": [
+    "d4"
+   ],
+   "traps": 4,
+   "bytes": 108977,
+   "statBytes": 97585
+  },
+  {
+   "slug": "english",
+   "name": "الافتتاح الإنجليزي",
+   "en": "English Opening",
+   "color": "w",
+   "core": false,
+   "order": 14,
+   "legacy": 5,
+   "cue": "من c4 راقب d5، ومن g2 راقب القطر الطويل.",
+   "rating": [
+    3,
+    2
+   ],
+   "lines": 9,
+   "verified": 9,
+   "review": 0,
+   "unverified": 0,
+   "positions": 165,
+   "groups": [],
+   "first": [
+    "c4"
+   ],
+   "traps": 6,
+   "bytes": 91185,
+   "statBytes": 53849
+  },
+  {
+   "slug": "sicilian",
+   "name": "الدفاع الصقلي",
+   "en": "Sicilian Defense",
+   "color": "b",
+   "core": false,
+   "order": 15,
+   "legacy": 6,
+   "cue": "هاجم d4 من الجانب واترك عمود c للرخ.",
+   "rating": [
+    2,
+    5
+   ],
+   "lines": 9,
+   "verified": 9,
+   "review": 0,
+   "unverified": 0,
+   "positions": 196,
+   "groups": [],
+   "first": [
+    "e4"
+   ],
+   "traps": 4,
+   "bytes": 105901,
+   "statBytes": 87057
+  },
+  {
+   "slug": "french",
+   "name": "الدفاع الفرنسي",
+   "en": "French Defense",
+   "color": "b",
+   "core": false,
+   "order": 16,
+   "legacy": 8,
+   "cue": "ثبّت d5 ثم هاجم قاعدة السلسلة على d4.",
+   "rating": [
+    3,
+    3
+   ],
+   "lines": 9,
+   "verified": 8,
+   "review": 1,
+   "unverified": 0,
+   "positions": 169,
+   "groups": [],
+   "first": [
+    "e4"
+   ],
+   "traps": 2,
+   "bytes": 94076,
+   "statBytes": 74960
+  },
+  {
+   "slug": "kings-indian",
+   "name": "الدفاع الهندي للملك",
+   "en": "King’s Indian Defense",
+   "color": "b",
+   "core": false,
+   "order": 17,
+   "legacy": 9,
+   "cue": "دع الأبيض يبني الوسط، ثم هاجمه من خلف فيل g7.",
+   "rating": [
+    2,
+    5
+   ],
+   "lines": 9,
+   "verified": 9,
+   "review": 0,
+   "unverified": 0,
+   "positions": 134,
+   "groups": [],
+   "first": [
+    "d4"
+   ],
+   "traps": 2,
+   "bytes": 78227,
+   "statBytes": 45839
+  },
+  {
+   "slug": "nimzo-indian",
+   "name": "دفاع نيمزو الهندي",
+   "en": "Nimzo-Indian Defense",
+   "color": "b",
+   "core": false,
+   "order": 18,
+   "legacy": 10,
+   "cue": "ثبّت حصان c3 لتمنع e4، وراقب شكل البيادق.",
+   "rating": [
+    3,
+    3
+   ],
+   "lines": 9,
+   "verified": 9,
+   "review": 0,
+   "unverified": 0,
+   "positions": 133,
+   "groups": [],
+   "first": [
+    "d4"
+   ],
+   "traps": 0,
+   "bytes": 77142,
+   "statBytes": 38876
+  }
+ ],
+ "traps": {
+  "count": 168
+ }
+}

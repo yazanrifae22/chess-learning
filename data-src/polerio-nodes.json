@@ -1,0 +1,2299 @@
+[
+ {
+  "label": "P6 after 5...Na5 (White to move)",
+  "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq -",
+  "record": {
+   "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 37,
+   "depth": 26,
+   "nodes": 24126923,
+   "ms": 110582,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     10,
+     null,
+     "c4b5"
+    ],
+    [
+     26,
+     10,
+     null,
+     "c4b5"
+    ],
+    [
+     26,
+     10,
+     null,
+     "c4b5"
+    ],
+    [
+     26,
+     10,
+     null,
+     "c4b5"
+    ],
+    [
+     26,
+     10,
+     null,
+     "c4b5"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "c4b5",
+     "san": "Bb5+",
+     "cpW": 10,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "c4b5",
+      "c7c6",
+      "d5c6",
+      "b7c6",
+      "b5d3",
+      "f6d5",
+      "g5f3",
+      "f8d6",
+      "e1g1",
+      "e8g8"
+     ]
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "cpW": -17,
+     "mateW": null,
+     "depth": 26,
+     "loss": 27,
+     "pv": [
+      "d2d3",
+      "h7h6",
+      "g5f3",
+      "e5e4",
+      "f3d4",
+      "f8c5",
+      "c2c3",
+      "e8g8",
+      "e1g1",
+      "a7a6"
+     ]
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "cpW": -74,
+     "mateW": null,
+     "depth": 26,
+     "loss": 84,
+     "pv": [
+      "b2b3",
+      "h7h6",
+      "g5f3",
+      "e5e4",
+      "f3e5",
+      "f8d6",
+      "c4b5",
+      "c7c6",
+      "d5c6",
+      "e8g8"
+     ]
+    },
+    {
+     "uci": "c4e2",
+     "san": "Be2",
+     "cpW": -94,
+     "mateW": null,
+     "depth": 26,
+     "loss": 104,
+     "pv": [
+      "c4e2",
+      "h7h6",
+      "g5f3",
+      "e5e4",
+      "f3e5",
+      "d8d5",
+      "f2f4",
+      "f8c5",
+      "b1c3",
+      "d5d4"
+     ]
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "cpW": -103,
+     "mateW": null,
+     "depth": 26,
+     "loss": 113,
+     "pv": [
+      "d1e2",
+      "a5c4",
+      "e2c4",
+      "d8d5",
+      "c4d5",
+      "f6d5",
+      "d2d3",
+      "d5b4",
+      "e1d1",
+      "h7h6"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P7 after 6.Bb5+ Bd7",
+  "fen": "r2qkb1r/pppb1ppp/5n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq -",
+  "record": {
+   "fen": "r2qkb1r/pppb1ppp/5n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 40,
+   "depth": 26,
+   "nodes": 18681693,
+   "ms": 85507,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     41,
+     null,
+     "d1e2"
+    ],
+    [
+     26,
+     41,
+     null,
+     "d1e2"
+    ],
+    [
+     26,
+     41,
+     null,
+     "d1e2"
+    ],
+    [
+     26,
+     41,
+     null,
+     "d1e2"
+    ],
+    [
+     26,
+     41,
+     null,
+     "d1e2"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "cpW": 41,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "d1e2",
+      "f8d6",
+      "b5d7",
+      "d8d7",
+      "b1c3",
+      "c7c6",
+      "d5c6",
+      "a5c6",
+      "d2d3",
+      "e8g8"
+     ]
+    },
+    {
+     "uci": "b5e2",
+     "san": "Be2",
+     "cpW": 0,
+     "mateW": null,
+     "depth": 26,
+     "loss": 41,
+     "pv": [
+      "b5e2",
+      "f6d5",
+      "d2d4",
+      "f8e7",
+      "g5f3",
+      "e5d4",
+      "d1d4",
+      "d5b4",
+      "e1g1",
+      "e8g8"
+     ]
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "cpW": -17,
+     "mateW": null,
+     "depth": 26,
+     "loss": 58,
+     "pv": [
+      "b1c3",
+      "d7b5",
+      "c3b5",
+      "f6d5",
+      "d1f3",
+      "d8g5",
+      "f3d5",
+      "g5e7",
+      "d2d3",
+      "a5c6"
+     ]
+    },
+    {
+     "uci": "b5d7",
+     "san": "Bxd7+",
+     "cpW": -40,
+     "mateW": null,
+     "depth": 26,
+     "loss": 81,
+     "pv": [
+      "b5d7",
+      "d8d7",
+      "e1g1",
+      "e8c8",
+      "d2d4",
+      "f6d5",
+      "d4e5",
+      "h7h6",
+      "d1h5",
+      "g7g6"
+     ]
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "cpW": -53,
+     "mateW": null,
+     "depth": 26,
+     "loss": 94,
+     "pv": [
+      "a2a4",
+      "a7a6",
+      "b5e2",
+      "f6d5",
+      "d2d4",
+      "f8b4",
+      "c2c3",
+      "b4e7",
+      "g5f3",
+      "e5e4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P8 after 7.Qe2 Be7",
+  "fen": "r2qk2r/pppbbppp/5n2/nB1Pp1N1/8/8/PPPPQPPP/RNB1K2R w KQkq -",
+  "record": {
+   "fen": "r2qk2r/pppbbppp/5n2/nB1Pp1N1/8/8/PPPPQPPP/RNB1K2R w KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 44,
+   "depth": 26,
+   "nodes": 33447850,
+   "ms": 139138,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     37,
+     null,
+     "g5f3"
+    ],
+    [
+     26,
+     37,
+     null,
+     "g5f3"
+    ],
+    [
+     26,
+     37,
+     null,
+     "g5f3"
+    ],
+    [
+     26,
+     37,
+     null,
+     "g5f3"
+    ],
+    [
+     26,
+     37,
+     null,
+     "g5f3"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "g5f3",
+     "san": "Nf3",
+     "cpW": 37,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "g5f3",
+      "f6d5",
+      "f3e5",
+      "c7c6",
+      "b5d3",
+      "d7e6",
+      "e1g1",
+      "d5f4",
+      "e2e4",
+      "f4d3"
+     ]
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "cpW": 29,
+     "mateW": null,
+     "depth": 26,
+     "loss": 8,
+     "pv": [
+      "b1c3",
+      "d7b5",
+      "e2b5",
+      "c7c6",
+      "d5c6",
+      "a5c6",
+      "e1g1",
+      "e8g8",
+      "b5e2",
+      "f6d5"
+     ]
+    },
+    {
+     "uci": "e1g1",
+     "san": "O-O",
+     "cpW": 8,
+     "mateW": null,
+     "depth": 26,
+     "loss": 29,
+     "pv": [
+      "e1g1",
+      "f6d5",
+      "g5f3",
+      "c7c6",
+      "e2e5",
+      "e8g8",
+      "b5d3",
+      "d5b4",
+      "d3f5",
+      "a5c4"
+     ]
+    },
+    {
+     "uci": "b5d7",
+     "san": "Bxd7+",
+     "cpW": -11,
+     "mateW": null,
+     "depth": 26,
+     "loss": 48,
+     "pv": [
+      "b5d7",
+      "d8d7",
+      "c2c4",
+      "c7c6",
+      "d2d4",
+      "e5d4",
+      "c1d2",
+      "e8g8",
+      "e1g1",
+      "f8e8"
+     ]
+    },
+    {
+     "uci": "b5d3",
+     "san": "Bd3",
+     "cpW": -22,
+     "mateW": null,
+     "depth": 26,
+     "loss": 59,
+     "pv": [
+      "b5d3",
+      "e8g8",
+      "b1c3",
+      "h7h6",
+      "g5f3",
+      "f8e8",
+      "e1g1",
+      "e7d6",
+      "d3e4",
+      "f6e4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P9 after 8.Nf3 Nxd5",
+  "fen": "r2qk2r/pppbbppp/8/nB1np3/8/5N2/PPPPQPPP/RNB1K2R w KQkq -",
+  "record": {
+   "fen": "r2qk2r/pppbbppp/8/nB1np3/8/5N2/PPPPQPPP/RNB1K2R w KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 37,
+   "depth": 26,
+   "nodes": 86059752,
+   "ms": 359893,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     34,
+     null,
+     "f3e5"
+    ],
+    [
+     26,
+     35,
+     null,
+     "b5d7"
+    ],
+    [
+     26,
+     35,
+     null,
+     "b5d7"
+    ],
+    [
+     26,
+     35,
+     null,
+     "b5d7"
+    ],
+    [
+     26,
+     35,
+     null,
+     "b5d7"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "b5d7",
+     "san": "Bxd7+",
+     "cpW": 35,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "b5d7",
+      "d8d7",
+      "f3e5",
+      "d7e6",
+      "e5d3",
+      "e6d7",
+      "b1c3",
+      "a5c6",
+      "e1g1",
+      "c6d4"
+     ]
+    },
+    {
+     "uci": "f3e5",
+     "san": "Nxe5",
+     "cpW": 34,
+     "mateW": null,
+     "depth": 26,
+     "loss": 1,
+     "pv": [
+      "f3e5",
+      "c7c6",
+      "b5d3",
+      "d7e6",
+      "e1g1",
+      "d5f4",
+      "e2e4",
+      "f4d3",
+      "e5d3",
+      "e8g8"
+     ]
+    },
+    {
+     "uci": "e1g1",
+     "san": "O-O",
+     "cpW": 3,
+     "mateW": null,
+     "depth": 26,
+     "loss": 32,
+     "pv": [
+      "e1g1",
+      "c7c6",
+      "e2e5",
+      "e8g8",
+      "b5d3",
+      "d5b4",
+      "d3f5",
+      "a5c4",
+      "e5e4",
+      "d7f5"
+     ]
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "cpW": -22,
+     "mateW": null,
+     "depth": 26,
+     "loss": 57,
+     "pv": [
+      "b1c3",
+      "d7b5",
+      "e2b5",
+      "c7c6",
+      "b5e2",
+      "e8g8",
+      "e1g1",
+      "e7d6",
+      "d2d3",
+      "d5c3"
+     ]
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "cpW": -92,
+     "mateW": null,
+     "depth": 26,
+     "loss": 127,
+     "pv": [
+      "d2d4",
+      "e5d4",
+      "f3d4",
+      "e8g8",
+      "e1g1",
+      "f8e8",
+      "e2f3",
+      "e7f6",
+      "b5d7",
+      "d8d7"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "e2e5",
+     "san": "Qxe5",
+     "cpW": -425,
+     "mateW": null,
+     "depth": 26,
+     "loss": 460,
+     "pv": [
+      "e2e5",
+      "d7b5",
+      "d2d3",
+      "e8g8",
+      "e1g1",
+      "a5c6",
+      "e5h5",
+      "b5a6",
+      "c1d2",
+      "d8d7"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P10 after 9.Bxd7+ Qxd7",
+  "fen": "r3k2r/pppqbppp/8/n2np3/8/5N2/PPPPQPPP/RNB1K2R w KQkq -",
+  "record": {
+   "fen": "r3k2r/pppqbppp/8/n2np3/8/5N2/PPPPQPPP/RNB1K2R w KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 33,
+   "depth": 26,
+   "nodes": 34781020,
+   "ms": 161207,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     33,
+     null,
+     "f3e5"
+    ],
+    [
+     26,
+     33,
+     null,
+     "f3e5"
+    ],
+    [
+     26,
+     33,
+     null,
+     "f3e5"
+    ],
+    [
+     26,
+     33,
+     null,
+     "f3e5"
+    ],
+    [
+     26,
+     33,
+     null,
+     "f3e5"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "f3e5",
+     "san": "Nxe5",
+     "cpW": 33,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "f3e5",
+      "d7e6",
+      "e5f3",
+      "e6g4",
+      "d2d4",
+      "g4g2",
+      "h1g1",
+      "g2h3",
+      "g1g3",
+      "h3e6"
+     ]
+    },
+    {
+     "uci": "e1g1",
+     "san": "O-O",
+     "cpW": -41,
+     "mateW": null,
+     "depth": 26,
+     "loss": 74,
+     "pv": [
+      "e1g1",
+      "d5f4",
+      "e2e5",
+      "d7g4",
+      "g2g3",
+      "f4h3",
+      "g1g2",
+      "a5c6",
+      "e5e3",
+      "e8c8"
+     ]
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "cpW": -61,
+     "mateW": null,
+     "depth": 26,
+     "loss": 94,
+     "pv": [
+      "d2d3",
+      "f7f6",
+      "c1d2",
+      "a5c6",
+      "b1c3",
+      "e8c8",
+      "e1c1",
+      "d5b6",
+      "h1e1",
+      "h8e8"
+     ]
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "cpW": -76,
+     "mateW": null,
+     "depth": 26,
+     "loss": 109,
+     "pv": [
+      "b1c3",
+      "a5c6",
+      "f3e5",
+      "c6e5",
+      "e2e5",
+      "d5b4",
+      "e1d1",
+      "d7g4",
+      "e5e2",
+      "g4g2"
+     ]
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "cpW": -113,
+     "mateW": null,
+     "depth": 26,
+     "loss": 146,
+     "pv": [
+      "h2h3",
+      "f7f6",
+      "d2d4",
+      "e5d4",
+      "f3d4",
+      "e8c8",
+      "e1g1",
+      "h8e8",
+      "e2f3",
+      "e7c5"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "e2e5",
+     "san": "Qxe5",
+     "cpW": -152,
+     "mateW": null,
+     "depth": 26,
+     "loss": 185,
+     "pv": [
+      "e2e5",
+      "a5c6",
+      "e5e4",
+      "f7f5",
+      "e4c4",
+      "g7g5",
+      "d2d4",
+      "d7e6",
+      "c4e2",
+      "e6e2"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P11 after 10.Nxe5 Qe6 (the Nd3 decision)",
+  "fen": "r3k2r/ppp1bppp/4q3/n2nN3/8/8/PPPPQPPP/RNB1K2R w KQkq -",
+  "record": {
+   "fen": "r3k2r/ppp1bppp/4q3/n2nN3/8/8/PPPPQPPP/RNB1K2R w KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 40,
+   "depth": 26,
+   "nodes": 56043758,
+   "ms": 248426,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     41,
+     null,
+     "e5f3"
+    ],
+    [
+     26,
+     41,
+     null,
+     "e5f3"
+    ],
+    [
+     26,
+     41,
+     null,
+     "e5f3"
+    ],
+    [
+     26,
+     41,
+     null,
+     "e5f3"
+    ],
+    [
+     26,
+     41,
+     null,
+     "e5f3"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "e5f3",
+     "san": "Nf3",
+     "cpW": 41,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "e5f3",
+      "e6g6",
+      "d2d4",
+      "g6g2",
+      "h1g1",
+      "g2h3",
+      "g1g3",
+      "h3f5",
+      "c2c4",
+      "d5b4"
+     ]
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "cpW": 39,
+     "mateW": null,
+     "depth": 26,
+     "loss": 2,
+     "pv": [
+      "d2d3",
+      "d5b4",
+      "b1a3",
+      "e8c8",
+      "e5f3",
+      "e6f5",
+      "e1g1",
+      "b4c6",
+      "c1e3",
+      "h8e8"
+     ]
+    },
+    {
+     "uci": "e5d3",
+     "san": "Nd3",
+     "cpW": 34,
+     "mateW": null,
+     "depth": 26,
+     "loss": 7,
+     "pv": [
+      "e5d3",
+      "e6d7",
+      "d3e5",
+      "d7f5",
+      "d2d4",
+      "d5b4",
+      "b1a3",
+      "e8c8",
+      "c1e3",
+      "b4c6"
+     ]
+    },
+    {
+     "uci": "e1g1",
+     "san": "O-O",
+     "cpW": 27,
+     "mateW": null,
+     "depth": 26,
+     "loss": 14,
+     "pv": [
+      "e1g1",
+      "e8c8",
+      "f1e1",
+      "h8e8",
+      "e5f3",
+      "e6f5",
+      "b1c3",
+      "e7d6",
+      "e2d1",
+      "e8e1"
+     ]
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "cpW": 15,
+     "mateW": null,
+     "depth": 26,
+     "loss": 26,
+     "pv": [
+      "d2d4",
+      "e8c8",
+      "e5d3",
+      "e6e2",
+      "e1e2",
+      "h8e8",
+      "e2f3",
+      "c7c5",
+      "d3c5",
+      "e7c5"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "cpW": -285,
+     "mateW": null,
+     "depth": 26,
+     "loss": 326,
+     "pv": [
+      "f2f4",
+      "d5f4",
+      "e2e4",
+      "f4g2",
+      "e1d1",
+      "e8c8",
+      "e4g2",
+      "e6e5",
+      "h1e1",
+      "e5h5"
+     ]
+    },
+    {
+     "uci": "e2b5",
+     "san": "Qb5+",
+     "cpW": -368,
+     "mateW": null,
+     "depth": 26,
+     "loss": 409,
+     "pv": [
+      "e2b5",
+      "a5c6",
+      "e1g1",
+      "e6e5",
+      "d2d4",
+      "e5d6",
+      "c2c4",
+      "d5b4",
+      "d4d5",
+      "b4c2"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P12a after 11.Nd3 (Black to move)",
+  "fen": "r3k2r/ppp1bppp/4q3/n2n4/8/3N4/PPPPQPPP/RNB1K2R b KQkq -",
+  "record": {
+   "fen": "r3k2r/ppp1bppp/4q3/n2n4/8/3N4/PPPPQPPP/RNB1K2R b KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 55,
+   "depth": 26,
+   "nodes": 53702302,
+   "ms": 234458,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     38,
+     null,
+     "e6d7"
+    ],
+    [
+     26,
+     38,
+     null,
+     "e6d7"
+    ],
+    [
+     26,
+     38,
+     null,
+     "e6d7"
+    ],
+    [
+     26,
+     38,
+     null,
+     "e6d7"
+    ],
+    [
+     26,
+     38,
+     null,
+     "e6d7"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "e6d7",
+     "san": "Qd7",
+     "cpW": 38,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "e6d7",
+      "d3e5",
+      "d7f5",
+      "d2d4",
+      "d5b4",
+      "b1a3",
+      "e8c8",
+      "c1e3",
+      "b4c6",
+      "e5c6"
+     ]
+    },
+    {
+     "uci": "e8g8",
+     "san": "O-O",
+     "cpW": 47,
+     "mateW": null,
+     "depth": 26,
+     "loss": 9,
+     "pv": [
+      "e8g8",
+      "e2e6",
+      "f7e6",
+      "b1c3",
+      "c7c5",
+      "c3e4",
+      "c5c4",
+      "d3e5",
+      "a8c8",
+      "e1d1"
+     ]
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "cpW": 60,
+     "mateW": null,
+     "depth": 26,
+     "loss": 22,
+     "pv": [
+      "c7c5",
+      "e2e6",
+      "f7e6",
+      "e1g1",
+      "e8g8",
+      "d3e1",
+      "c5c4",
+      "g2g3",
+      "a5c6",
+      "b1c3"
+     ]
+    },
+    {
+     "uci": "e6e2",
+     "san": "Qxe2+",
+     "cpW": 71,
+     "mateW": null,
+     "depth": 26,
+     "loss": 33,
+     "pv": [
+      "e6e2",
+      "e1e2",
+      "a5c6",
+      "b1c3",
+      "e8c8",
+      "h1e1",
+      "h7h5",
+      "a1b1",
+      "e7f6",
+      "e2d1"
+     ]
+    },
+    {
+     "uci": "e6d6",
+     "san": "Qd6",
+     "cpW": 72,
+     "mateW": null,
+     "depth": 26,
+     "loss": 34,
+     "pv": [
+      "e6d6",
+      "b1c3",
+      "a5c6",
+      "e1g1",
+      "a8d8",
+      "c3d5",
+      "d6d5",
+      "d3f4",
+      "c6d4",
+      "e2d1"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "a5c6",
+     "san": "Nc6",
+     "cpW": 89,
+     "mateW": null,
+     "depth": 26,
+     "loss": 51,
+     "pv": [
+      "a5c6",
+      "e2e6",
+      "f7e6",
+      "e1d1",
+      "a7a5",
+      "b1c3",
+      "e8g8",
+      "a2a3",
+      "e7d6",
+      "h1e1"
+     ]
+    },
+    {
+     "uci": "e8c8",
+     "san": "O-O-O",
+     "cpW": 93,
+     "mateW": null,
+     "depth": 26,
+     "loss": 55,
+     "pv": [
+      "e8c8",
+      "e2e6",
+      "f7e6",
+      "b1c3",
+      "a5c6",
+      "e1d1",
+      "h7h5",
+      "h1e1",
+      "h5h4",
+      "c3e4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P12b after 11.Nd3 Qxe2+ 12.Kxe2 (queenless)",
+  "fen": "r3k2r/ppp1bppp/8/n2n4/8/3N4/PPPPKPPP/RNB4R b kq -",
+  "record": {
+   "fen": "r3k2r/ppp1bppp/8/n2n4/8/3N4/PPPPKPPP/RNB4R b kq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 39,
+   "depth": 26,
+   "nodes": 34373675,
+   "ms": 149020,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     70,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     67,
+     null,
+     "a5c6"
+    ],
+    [
+     26,
+     67,
+     null,
+     "a5c6"
+    ],
+    [
+     26,
+     67,
+     null,
+     "a5c6"
+    ],
+    [
+     26,
+     67,
+     null,
+     "a5c6"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "a5c6",
+     "san": "Nc6",
+     "cpW": 67,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "a5c6",
+      "b1c3",
+      "e8c8",
+      "h1e1",
+      "h7h5",
+      "a1b1",
+      "a7a5",
+      "e2d1",
+      "e7f6",
+      "e1e2"
+     ]
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "cpW": 69,
+     "mateW": null,
+     "depth": 26,
+     "loss": 2,
+     "pv": [
+      "h7h5",
+      "b1c3",
+      "e8c8",
+      "c3d5",
+      "d8d5",
+      "b2b3",
+      "e7f6",
+      "c1b2",
+      "f6b2",
+      "d3b2"
+     ]
+    },
+    {
+     "uci": "e8c8",
+     "san": "O-O-O",
+     "cpW": 70,
+     "mateW": null,
+     "depth": 26,
+     "loss": 3,
+     "pv": [
+      "e8c8",
+      "b1c3",
+      "c7c5",
+      "c3d5",
+      "d8d5",
+      "b2b3",
+      "e7f6",
+      "a1b1",
+      "a5c6",
+      "h1e1"
+     ]
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "cpW": 76,
+     "mateW": null,
+     "depth": 26,
+     "loss": 9,
+     "pv": [
+      "c7c5",
+      "h1e1",
+      "f7f6",
+      "b1c3",
+      "d5c7",
+      "a2a4",
+      "a5c6",
+      "b2b3",
+      "a8d8",
+      "e2d1"
+     ]
+    },
+    {
+     "uci": "e7f6",
+     "san": "Bf6",
+     "cpW": 86,
+     "mateW": null,
+     "depth": 26,
+     "loss": 19,
+     "pv": [
+      "e7f6",
+      "h1d1",
+      "e8c8",
+      "e2f1",
+      "h8e8",
+      "b1a3",
+      "a5c6",
+      "d3e1",
+      "f6e7",
+      "a3b1"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "e8g8",
+     "san": "O-O",
+     "cpW": 98,
+     "mateW": null,
+     "depth": 26,
+     "loss": 31,
+     "pv": [
+      "e8g8",
+      "b1c3",
+      "a8d8",
+      "h1e1",
+      "c7c5",
+      "e2d1",
+      "d5c3",
+      "d2c3",
+      "a5c6",
+      "d1e2"
+     ]
+    },
+    {
+     "uci": "d5b4",
+     "san": "Nb4",
+     "cpW": 182,
+     "mateW": null,
+     "depth": 26,
+     "loss": 115,
+     "pv": [
+      "d5b4",
+      "d3b4",
+      "e7b4",
+      "c2c3",
+      "b4d6",
+      "d2d4",
+      "f7f6",
+      "b1d2",
+      "e8f7",
+      "b2b4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P12c after 11.O-O (Black to move)",
+  "fen": "r3k2r/ppp1bppp/4q3/n2nN3/8/8/PPPPQPPP/RNB2RK1 b kq -",
+  "record": {
+   "fen": "r3k2r/ppp1bppp/4q3/n2nN3/8/8/PPPPQPPP/RNB2RK1 b kq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 51,
+   "depth": 26,
+   "nodes": 64041743,
+   "ms": 219475,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     5,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     5,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     5,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     5,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     5,
+     null,
+     "e8c8"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "e8c8",
+     "san": "O-O-O",
+     "cpW": 5,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "e8c8",
+      "f1e1",
+      "h8e8",
+      "e5f3",
+      "e6f5",
+      "b1c3",
+      "e7f6",
+      "e2b5",
+      "e8e1",
+      "f3e1"
+     ]
+    },
+    {
+     "uci": "a5c6",
+     "san": "Nc6",
+     "cpW": 36,
+     "mateW": null,
+     "depth": 26,
+     "loss": 31,
+     "pv": [
+      "a5c6",
+      "f1e1",
+      "e8c8",
+      "e5c6",
+      "e6c6",
+      "b1c3",
+      "h8e8",
+      "c3d5",
+      "c6d5",
+      "d2d3"
+     ]
+    },
+    {
+     "uci": "e7f6",
+     "san": "Bf6",
+     "cpW": 40,
+     "mateW": null,
+     "depth": 26,
+     "loss": 35,
+     "pv": [
+      "e7f6",
+      "e2b5",
+      "c7c6",
+      "b5a5",
+      "e6e5",
+      "d2d3",
+      "e8g8",
+      "a5d2",
+      "f8e8",
+      "d2d1"
+     ]
+    },
+    {
+     "uci": "d5b4",
+     "san": "Nb4",
+     "cpW": 71,
+     "mateW": null,
+     "depth": 26,
+     "loss": 66,
+     "pv": [
+      "d5b4",
+      "d2d4",
+      "a5c6",
+      "c2c3",
+      "c6e5",
+      "d4e5",
+      "b4c6",
+      "f2f4",
+      "e8c8",
+      "b1d2"
+     ]
+    },
+    {
+     "uci": "e8g8",
+     "san": "O-O",
+     "cpW": 79,
+     "mateW": null,
+     "depth": 26,
+     "loss": 74,
+     "pv": [
+      "e8g8",
+      "f1e1",
+      "f8e8",
+      "e5f3",
+      "e6d7",
+      "b1c3",
+      "e7d6",
+      "e2f1",
+      "d5b4",
+      "e1e8"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "cpW": 118,
+     "mateW": null,
+     "depth": 26,
+     "loss": 113,
+     "pv": [
+      "f7f6",
+      "e2h5",
+      "g7g6",
+      "e5g6",
+      "e6f7",
+      "g6f4",
+      "d5f4",
+      "h5a5",
+      "f4g2",
+      "a5b5"
+     ]
+    },
+    {
+     "uci": "e6e5",
+     "san": "Qxe5",
+     "cpW": 622,
+     "mateW": null,
+     "depth": 26,
+     "loss": 617,
+     "pv": [
+      "e6e5",
+      "e2e5",
+      "e8c8",
+      "b1c3",
+      "d5c3",
+      "b2c3",
+      "a5c6",
+      "e5f5",
+      "c8b8",
+      "d2d4"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P12d after 11.Nf3 (Black to move)",
+  "fen": "r3k2r/ppp1bppp/4q3/n2n4/8/5N2/PPPPQPPP/RNB1K2R b KQkq -",
+  "record": {
+   "fen": "r3k2r/ppp1bppp/4q3/n2n4/8/5N2/PPPPQPPP/RNB1K2R b KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 55,
+   "depth": 26,
+   "nodes": 54247106,
+   "ms": 224892,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     25,
+     null,
+     "e6g4"
+    ],
+    [
+     26,
+     20,
+     null,
+     "e6g6"
+    ],
+    [
+     26,
+     20,
+     null,
+     "e6g6"
+    ],
+    [
+     26,
+     20,
+     null,
+     "e6g6"
+    ],
+    [
+     26,
+     20,
+     null,
+     "e6g6"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "e6g6",
+     "san": "Qg6",
+     "cpW": 20,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "e6g6",
+      "d2d4",
+      "g6g2",
+      "h1g1",
+      "g2h3",
+      "g1g3",
+      "h3e6",
+      "e2e6",
+      "f7e6",
+      "g3g7"
+     ]
+    },
+    {
+     "uci": "e6g4",
+     "san": "Qg4",
+     "cpW": 25,
+     "mateW": null,
+     "depth": 26,
+     "loss": 5,
+     "pv": [
+      "e6g4",
+      "d2d4",
+      "g4g2",
+      "h1g1",
+      "g2h3",
+      "g1g3",
+      "h3e6",
+      "e2e6",
+      "f7e6",
+      "g3g7"
+     ]
+    },
+    {
+     "uci": "e6d7",
+     "san": "Qd7",
+     "cpW": 80,
+     "mateW": null,
+     "depth": 26,
+     "loss": 60,
+     "pv": [
+      "e6d7",
+      "b1c3",
+      "e8c8",
+      "e1g1",
+      "e7f6",
+      "c3e4",
+      "h8e8",
+      "e4f6",
+      "g7f6",
+      "e2d1"
+     ]
+    },
+    {
+     "uci": "e6e2",
+     "san": "Qxe2+",
+     "cpW": 88,
+     "mateW": null,
+     "depth": 26,
+     "loss": 68,
+     "pv": [
+      "e6e2",
+      "e1e2",
+      "d5f4",
+      "e2f1",
+      "f4e6",
+      "b1c3",
+      "c7c5",
+      "d2d3",
+      "e8g8",
+      "c1e3"
+     ]
+    },
+    {
+     "uci": "e6f5",
+     "san": "Qf5",
+     "cpW": 94,
+     "mateW": null,
+     "depth": 26,
+     "loss": 74,
+     "pv": [
+      "e6f5",
+      "b1c3",
+      "e8g8",
+      "e1g1",
+      "d5f4",
+      "e2e4",
+      "f5e4",
+      "c3e4",
+      "f4e2",
+      "g1h1"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "e8g8",
+     "san": "O-O",
+     "cpW": 133,
+     "mateW": null,
+     "depth": 26,
+     "loss": 113,
+     "pv": [
+      "e8g8",
+      "e2e6",
+      "f7e6",
+      "d2d3",
+      "c7c5",
+      "c1d2",
+      "a5c6",
+      "b1c3",
+      "c6d4",
+      "f3d4"
+     ]
+    },
+    {
+     "uci": "a5c6",
+     "san": "Nc6",
+     "cpW": 147,
+     "mateW": null,
+     "depth": 26,
+     "loss": 127,
+     "pv": [
+      "a5c6",
+      "e2e6",
+      "f7e6",
+      "d2d3",
+      "h8f8",
+      "b1d2",
+      "e6e5",
+      "d2e4",
+      "c6d4",
+      "f3d4"
+     ]
+    },
+    {
+     "uci": "d5b4",
+     "san": "Nb4",
+     "cpW": 165,
+     "mateW": null,
+     "depth": 26,
+     "loss": 145,
+     "pv": [
+      "d5b4",
+      "e2e6",
+      "f7e6",
+      "e1d1",
+      "a5c6",
+      "d2d3",
+      "e8c8",
+      "b1c3",
+      "h8f8",
+      "c1d2"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P12e after 11.Nf3 Qxe2+ 12.Kxe2 (queenless)",
+  "fen": "r3k2r/ppp1bppp/8/n2n4/8/5N2/PPPPKPPP/RNB4R b kq -",
+  "record": {
+   "fen": "r3k2r/ppp1bppp/8/n2n4/8/5N2/PPPPKPPP/RNB4R b kq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 39,
+   "depth": 26,
+   "nodes": 41171041,
+   "ms": 162832,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     77,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     77,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     77,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     77,
+     null,
+     "e8c8"
+    ],
+    [
+     26,
+     77,
+     null,
+     "e8c8"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "e8c8",
+     "san": "O-O-O",
+     "cpW": 77,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "e8c8",
+      "d2d3",
+      "h8e8",
+      "e2d1",
+      "a5c6",
+      "a2a4",
+      "g7g5",
+      "b1c3",
+      "g5g4",
+      "f3d2"
+     ]
+    },
+    {
+     "uci": "d5f4",
+     "san": "Nf4+",
+     "cpW": 94,
+     "mateW": null,
+     "depth": 26,
+     "loss": 17,
+     "pv": [
+      "d5f4",
+      "e2f1",
+      "f4e6",
+      "h2h4",
+      "e8c8",
+      "b1c3",
+      "a5c6",
+      "c3d1",
+      "c6d4",
+      "f3e1"
+     ]
+    },
+    {
+     "uci": "e7f6",
+     "san": "Bf6",
+     "cpW": 95,
+     "mateW": null,
+     "depth": 26,
+     "loss": 18,
+     "pv": [
+      "e7f6",
+      "d2d3",
+      "e8c8",
+      "h1e1",
+      "a5c6",
+      "b1d2",
+      "h8e8",
+      "e2d1",
+      "d5f4",
+      "e1e8"
+     ]
+    },
+    {
+     "uci": "h8g8",
+     "san": "Rg8",
+     "cpW": 110,
+     "mateW": null,
+     "depth": 26,
+     "loss": 33,
+     "pv": [
+      "h8g8",
+      "h1e1",
+      "g7g5",
+      "e2f1",
+      "g5g4",
+      "f3d4",
+      "e8c8",
+      "c2c3",
+      "e7f6",
+      "d4b3"
+     ]
+    },
+    {
+     "uci": "a5c6",
+     "san": "Nc6",
+     "cpW": 114,
+     "mateW": null,
+     "depth": 26,
+     "loss": 37,
+     "pv": [
+      "a5c6",
+      "d2d4",
+      "e8c8",
+      "c2c3",
+      "h8e8",
+      "b1d2",
+      "b7b5",
+      "d2f1",
+      "e7g5",
+      "e2d1"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "d5b4",
+     "san": "Nb4",
+     "cpW": 118,
+     "mateW": null,
+     "depth": 26,
+     "loss": 41,
+     "pv": [
+      "d5b4",
+      "e2d1",
+      "c7c5",
+      "d2d3",
+      "a5c6",
+      "a2a3",
+      "b4a6",
+      "b1c3",
+      "a8d8",
+      "f3d2"
+     ]
+    },
+    {
+     "uci": "e8g8",
+     "san": "O-O",
+     "cpW": 119,
+     "mateW": null,
+     "depth": 26,
+     "loss": 42,
+     "pv": [
+      "e8g8",
+      "d2d3",
+      "f8e8",
+      "e2d1",
+      "c7c5",
+      "b1c3",
+      "a8d8",
+      "c1d2",
+      "a5c6",
+      "h1e1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P13 after 11.Nd3 O-O",
+  "fen": "r4rk1/ppp1bppp/4q3/n2n4/8/3N4/PPPPQPPP/RNB1K2R w KQ -",
+  "record": {
+   "fen": "r4rk1/ppp1bppp/4q3/n2n4/8/3N4/PPPPQPPP/RNB1K2R w KQ -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 27,
+   "depth": 26,
+   "nodes": 32309898,
+   "ms": 97633,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     45,
+     null,
+     "e2e6"
+    ],
+    [
+     26,
+     46,
+     null,
+     "b1c3"
+    ],
+    [
+     26,
+     46,
+     null,
+     "b1c3"
+    ],
+    [
+     26,
+     46,
+     null,
+     "b1c3"
+    ],
+    [
+     26,
+     46,
+     null,
+     "b1c3"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "cpW": 46,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "b1c3",
+      "c7c5",
+      "e2e6",
+      "f7e6",
+      "c3e4",
+      "c5c4",
+      "d3e5",
+      "a8c8",
+      "e1d1",
+      "c8d8"
+     ]
+    },
+    {
+     "uci": "e2e6",
+     "san": "Qxe6",
+     "cpW": 45,
+     "mateW": null,
+     "depth": 26,
+     "loss": 1,
+     "pv": [
+      "e2e6",
+      "f7e6",
+      "b1c3",
+      "c7c5",
+      "c3e4",
+      "c5c4",
+      "d3e5",
+      "a8c8",
+      "e1d1",
+      "d5f6"
+     ]
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "cpW": -31,
+     "mateW": null,
+     "depth": 26,
+     "loss": 77,
+     "pv": [
+      "b2b3",
+      "e6f5",
+      "e2e5",
+      "f5e5",
+      "d3e5",
+      "e7f6",
+      "d2d4",
+      "c7c5",
+      "e1g1",
+      "f8d8"
+     ]
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "cpW": -45,
+     "mateW": null,
+     "depth": 26,
+     "loss": 91,
+     "pv": [
+      "h2h3",
+      "e6c6",
+      "e1g1",
+      "c6c2",
+      "b1c3",
+      "d5c3",
+      "b2c3",
+      "f8e8",
+      "d3e1",
+      "c2a4"
+     ]
+    },
+    {
+     "uci": "e1f1",
+     "san": "Kf1",
+     "cpW": -50,
+     "mateW": null,
+     "depth": 26,
+     "loss": 96,
+     "pv": [
+      "e1f1",
+      "e6d7",
+      "b1c3",
+      "a5c6",
+      "c3d5",
+      "d7d5",
+      "d3f4",
+      "d5f5",
+      "d2d3",
+      "e7d6"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "e1g1",
+     "san": "O-O",
+     "cpW": -704,
+     "mateW": null,
+     "depth": 26,
+     "loss": 750,
+     "pv": [
+      "e1g1",
+      "e6e2",
+      "f1e1",
+      "e2h5",
+      "b2b3",
+      "e7d6",
+      "g2g3",
+      "a8e8",
+      "c1b2",
+      "e8e1"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "P9b after 9.Nxe5 (alternative order, Black to move)",
+  "fen": "r2qk2r/pppbbppp/8/nB1nN3/8/8/PPPPQPPP/RNB1K2R b KQkq -",
+  "record": {
+   "fen": "r2qk2r/pppbbppp/8/nB1nN3/8/8/PPPPQPPP/RNB1K2R b KQkq -",
+   "sf": "Stockfish 18",
+   "date": "2026-12-15",
+   "multipv": 5,
+   "legal": 37,
+   "depth": 26,
+   "nodes": 32833383,
+   "ms": 125899,
+   "stability": "stable",
+   "trail": [
+    [
+     26,
+     38,
+     null,
+     "c7c6"
+    ],
+    [
+     26,
+     38,
+     null,
+     "c7c6"
+    ],
+    [
+     26,
+     38,
+     null,
+     "c7c6"
+    ],
+    [
+     26,
+     38,
+     null,
+     "c7c6"
+    ],
+    [
+     26,
+     38,
+     null,
+     "c7c6"
+    ]
+   ],
+   "lines": [
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "cpW": 38,
+     "mateW": null,
+     "depth": 26,
+     "loss": 0,
+     "pv": [
+      "c7c6",
+      "b5d3",
+      "d7e6",
+      "e1g1",
+      "d5f4",
+      "e2e4",
+      "f4d3",
+      "e5d3",
+      "e8g8",
+      "d3f4"
+     ]
+    },
+    {
+     "uci": "d7b5",
+     "san": "Bxb5",
+     "cpW": 67,
+     "mateW": null,
+     "depth": 26,
+     "loss": 29,
+     "pv": [
+      "d7b5",
+      "e2b5",
+      "c7c6",
+      "b5e2",
+      "e8g8",
+      "e1g1",
+      "c6c5",
+      "b1c3",
+      "e7d6",
+      "e5f3"
+     ]
+    },
+    {
+     "uci": "d5f4",
+     "san": "Nf4",
+     "cpW": 139,
+     "mateW": null,
+     "depth": 26,
+     "loss": 101,
+     "pv": [
+      "d5f4",
+      "b5d7",
+      "d8d7",
+      "e2e4",
+      "d7e6",
+      "e4f4",
+      "f7f6",
+      "e1g1",
+      "f6e5",
+      "f4e4"
+     ]
+    },
+    {
+     "uci": "d7c6",
+     "san": "Bc6",
+     "cpW": 159,
+     "mateW": null,
+     "depth": 26,
+     "loss": 121,
+     "pv": [
+      "d7c6",
+      "e5c6",
+      "b7c6",
+      "b5a4",
+      "e8g8",
+      "b1c3",
+      "e7d6",
+      "c3d5",
+      "c6d5",
+      "g2g3"
+     ]
+    },
+    {
+     "uci": "a5c6",
+     "san": "Nc6",
+     "cpW": 195,
+     "mateW": null,
+     "depth": 26,
+     "loss": 157,
+     "pv": [
+      "a5c6",
+      "e5f7",
+      "e8f7",
+      "e2h5",
+      "g7g6",
+      "h5d5",
+      "f7g7",
+      "e1g1",
+      "h8e8",
+      "d2d4"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "uci": "e8g8",
+     "san": "O-O",
+     "cpW": 307,
+     "mateW": null,
+     "depth": 26,
+     "loss": 269,
+     "pv": [
+      "e8g8",
+      "e5d7",
+      "f8e8",
+      "d7f6",
+      "e7f6",
+      "b5e8",
+      "d8e8",
+      "b1c3",
+      "d5c3",
+      "d2c3"
+     ]
+    }
+   ]
+  }
+ }
+]

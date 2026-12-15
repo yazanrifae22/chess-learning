@@ -1,1 +1,1 @@
-{"name":"naqla","private":true,"dependencies":{"chess.js":"1.4.0"},"devDependencies":{"playwright":"1.66.0"}}
+{"name":"naqla-academy","private":true,"type":"module","scripts":{"test":"node tools/run-tests.mjs"},"devDependencies":{"chess.js":"1.4.0","playwright-core":"1.57.0"}}
