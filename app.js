@@ -1,4 +1,4 @@
-﻿'use strict'
+'use strict'
 const $ = id => document.getElementById(id)
 const paths = {
  board:'M3 3h18v18H3z M3 12h18 M12 3v18 M5 5h5v5H5z M14 14h5v5h-5z',
@@ -150,4 +150,3 @@ function openModal(title,html){
 $('close').onclick=()=>modal.close()
 $('home').onclick=()=>window.scrollTo({top:0,behavior:'smooth'})
 $('help').onclick=()=>openModal('كيف تتعلّم؟','<h3>١ · تعلّم</h3><p>اقرأ الفكرة واتبع السهم. اضغط على رمز النقلة لترى الوضع قبلها، أو استخدم السابق والتالي. زر السهم الدائري يعيدك للبداية.</p><h3>٢ · تدرّب</h3><p>اختر القطعة ثم وجهتها. للتبييت حرّك الملك مربعين. إذا نسيت النقلة، اطلب تلميحًا.</p><h3>٣ · اختبر نفسك</h3><p>العب المسار من الذاكرة دون تلميحات. قد تكون هناك نقلات أخرى سليمة خارج هذا المسار.</p><h3>رموز الشطرنج</h3><p dir="rtl">K ملك · Q وزير · R رخ · B فيل · N حصان · × أخذ · + كش · # مات · O-O تبييت قصير</p><p>النقلات بالاستعانة بـ <a href="https://github.com/lichess-org/chess-openings">Lichess</a>، والقطع من Cburnett وRfc1394 بتعديل shaack وفق <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>')
-
