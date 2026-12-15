@@ -101,3 +101,28 @@ body{font-size:16px}.boardbox{border-radius:10px}.tabs button{font-size:15px}
 .controls{margin-top:10px}.controls button{height:44px}
 .layout{grid-template-columns:1.13fr 1fr;gap:22px}
 }
+.daily{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 10px;background:#1f1d31;border:1px solid #37304f;border-radius:13px}
+.daily button,#browse,#drillTools button{color:#c7b5ff;font-size:15px;min-height:38px;padding:3px 7px}
+#today{color:#ffce85}
+#browse{min-height:30px}
+#drillTools{margin:4px 0}
+#drillTools button{background:#302948}
+.course span:last-child{flex-shrink:0;color:#d9cfff}
+.course progress{margin:6px 0 0;width:74px}
+.course small{font:500 14px Taj,Arial;line-height:1.55}
+.course:disabled{opacity:.55}
+input{width:100%;margin:12px 0;padding:12px;background:#10101c;color:white;border:1px solid var(--line);border-radius:12px;font:500 16px Taj,Arial}
+dialog .row select{width:auto;margin:8px 0}
+dialog p,#story p{margin:10px 0}
+.grades,a{color:#c6b3ff}
+.week{display:flex;align-items:end;justify-content:space-around;direction:ltr}
+.week div{text-align:center;font:14px Arial;color:#c5bbdd}
+.week i{display:block;width:24px;border-radius:5px;background:#aa87ff;margin:8px 0}
+table{width:100%;font-size:14px;text-align:center;border-collapse:collapse;margin:18px auto}
+td,th{padding:9px 2px;border-bottom:1px solid var(--line)}
+#moves{position:relative}
+#options{font-size:14px;color:#c5bbdd;margin-top:8px}
+#options button{display:inline-flex;font:700 14px monospace;background:#332b4b;color:#dccfff;margin:3px;padding:4px 10px;min-height:36px}
+@media(min-width:861px){.heading{margin:12px 0}.body{padding-top:8px}.game{position:sticky;top:10px}.panel{min-width:0}}
+@media(max-width:860px){.daily{margin-top:8px;padding:0 4px}.daily button{gap:4px;font-size:14px}.daily .ico{width:16px}.heading{margin:10px 0}.bar nav{gap:1px}.bar nav button{padding:0 4px}.course{font-size:15px;padding:10px}.course small{font-size:13px}.course progress{width:54px}.body{padding:12px}.coach{padding:10px 12px}.memory{padding:10px 2px;margin-bottom:4px}.body:has(#line[hidden]) #turn{margin-top:8px}}
+@media(max-width:390px){.brand svg{display:none}.brand{font-size:20px}.bar nav button{font-size:13px}.daily button,#drillTools button{font-size:13px}.daily button{padding:2px}.daily .ico{display:none}#drillTools{gap:4px}.course small{font-size:12px}}

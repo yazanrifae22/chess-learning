@@ -19,7 +19,7 @@ document.body.insertAdjacentHTML('afterbegin',pieces)
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
 const tabs=[...document.querySelectorAll('.tabs button')]
 const key='naqla.v1'
-let s={c:0,l:0,p:10,mode:0,flip:false,guide:true,errors:0,helped:false,results:{}}
+let s={days:{},goal:5,session:null,partial:false,c:0,l:0,p:10,mode:0,flip:false,guide:true,errors:0,helped:false,results:{}}
 try{
  const saved=JSON.parse(localStorage.getItem(key))
  if(saved && courses[saved.c]?.lines[saved.l]?.moves.length>=saved.p && saved.p>=0 && [0,1,2].includes(saved.mode) && saved.results) Object.assign(s,saved)
@@ -28,7 +28,7 @@ try{
   for(const [i,v] of Object.entries(prior)) s.results['0-'+i]={clean:v.clean||0,wrong:v.wrong||0}
  }
 }catch{}
-const course=()=>courses[s.c], line=()=>course().lines[s.l], side=()=>Number(s.c>5)
+const course=()=>courses[s.c], line=()=>course().lines[s.l], side=()=>Number(course().black)
 const id=()=>s.c+'-'+s.l
 const done=()=>s.p>=line().moves.length
 const result=()=>s.results[id()]??={clean:0,wrong:0}
@@ -42,13 +42,6 @@ function action(i){
  const l=line(),[a,b]=l.coords[i],m=l.moves[i]
  if(m.startsWith('O-O'))return 'التبييت جهة '+(m.startsWith('O-O-O')?'الوزير':'الملك')
  return labels[l.boards[i][a].toLowerCase()]+' من '+bdi(sq(a))+' إلى '+bdi(sq(b))
-}
-function reason(i){
- const l=line(),m=l.moves[i]
- if(l.reasons.length)return l.reasons[i]
- const note=l.notes[i<6?0:i<12?1:2]
- const extra=m.endsWith('+')?'كشّ، يجب تأمين الملك. ':m.includes('x')?'أخذ على '+bdi(sq(l.coords[i][1]))+'. ':m.startsWith('O-O')?'يبتعد الملك عن الوسط وينشط الرخ. ':''
- return extra+(i%2===side()?'':'خطة '+color(side())+' هنا — ')+note
 }
 function draw(){
  const l=line(),board=l.boards[s.p],last=l.coords[s.p-1]||[]
@@ -70,7 +63,7 @@ function render(){
  $('title').textContent=course().name
  $('english').textContent=course().en
  tabs.forEach((b,i)=>{b.classList.toggle('active',s.mode===i);b.setAttribute('aria-pressed',s.mode===i)})
- $('line').innerHTML=course().lines.map((o,i)=>`<option value="${i}">${s.results[s.c+'-'+i]?.clean?'✓ ':''}${o.group?o.group+' · ':''}${o.name}</option>`).join('')
+ renderStudyHeader()
  $('line').value=s.l
  $('turn').textContent=end?'اكتمل المسار':'دور '+color(s.p)
  $('turn').className=s.p%2?'black':''
@@ -81,7 +74,7 @@ function render(){
  $('san').textContent=!end&&(learn||hint)?l.moves[s.p]:''
  $('reason').innerHTML=notice||(end?(learn?'انتقل إلى التدريب لتلعب بقطع '+color(side())+'.':'عدد الأخطاء في هذه الجولة '+s.errors):learn||hint?reason(s.p):'اختر القطعة ثم اضغط على المربع المقصود. سيلعب الخصم تلقائيًا.')
  $('cue').parentElement.hidden=!show
- $('cue').textContent=l.hint||course().cue
+ $('cue').textContent=l.hint||l.plan||course().cue
  $('guide').hidden=!learn||end
  $('guide').innerHTML=icon('eye')+(s.guide?'إخفاء السهم':'إظهار السهم')
  $('moves').innerHTML=l.moves.slice(0,show?undefined:s.p).map((m,i)=>(i%2?'':'<small>'+(i/2+1)+'.</small>')+`<button data-step="${i}" class="${i===s.p?'current':i>s.p?'future':''}" ${learn?'':'disabled'}>${m}</button>`).join('')||'—'
@@ -89,24 +82,24 @@ function render(){
  if(focus)$('moves').scrollTop+=focus.getBoundingClientRect().top-$('moves').getBoundingClientRect().top-40
  $('prev').hidden=!learn
  $('prev').disabled=!s.p
- $('next').disabled=!end&&exam
- $('next').innerHTML=end?(learn?'ابدأ التدريب':'المسار التالي'):learn?'التالي'+icon('left'):exam?'العب على الرقعة':'تلميح'+icon('bulb')
+ $('next').disabled=false
+ $('next').innerHTML=end?(s.session?'متابعة الاختبار':learn?'ابدأ التدريب':'المسار التالي'):learn?'التالي'+icon('left'):exam?'كشف الحلّ':'تلميح'+icon('bulb')
  $('branch').hidden=!learn
  $('details').hidden=!show
  if(!show)$('details').open=false
- $('story').innerHTML=show?'<p>'+(l.story||l.notes.join(' '))+'</p>'+l.moves.map((m,i)=>`<button data-step="${i}">${i+1} · ${color(i)} ${bdi(m)} — ${action(i)}</button><p>${reason(i)}</p>`).join(''):''
+ if($('details').open)renderStory()
  draw()
  try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='يُحفظ تقدّمك تلقائيًا على هذا المتصفح'}catch{$('save').textContent='الحفظ المحلي غير متاح في هذا المتصفح'}
 }
 function jump(p){s.p=p;hint=false;selected=-1;notice='';render()}
-function start(c=s.c,l=s.l,mode=s.mode){
- Object.assign(s,{c,l,mode,errors:0,helped:false,flip:c>5})
- jump(mode?side():0)
+function start(c=s.c,l=s.l,mode=s.mode,partial=false,session=null){
+ Object.assign(s,{c,l,mode,errors:0,helped:false,flip:courses[c].black,partial,session})
+ jump(partial?critical():mode?side():0)
 }
 function advance(){
  s.p++
- if(s.mode&&!done())s.p++
- if(done()&&s.mode&&!s.errors&&!s.helped)result().clean++
+ if(s.mode){recordMove(true);if(!done())s.p++}
+ if(done())finishLine()
  jump(s.p)
 }
 $('board').onclick=e=>{
@@ -120,32 +113,34 @@ $('board').onclick=e=>{
  if(selected<0)return
  const [a,b]=line().coords[s.p]
  if(selected===a&&i===b)return advance()
- if(s.mode){s.errors++;result().wrong++}
- selected=-1;notice='هذه النقلة خارج المسار. حاول من جديد.';render()
+ const alternate=matchingLines().find(x=>{
+  const [from,to]=x.l.coords[s.p]
+  return from===selected&&to===i
+ })
+ if(s.mode){s.errors++;result().wrong++;recordMove(false)}
+ selected=-1
+ notice=alternate?'هذه نقلة مدروسة في مسار آخر ('+(alternate.i+1)+'). جرّب نقلة المسار الحالي.':'هذه النقلة خارج المسار. حاول من جديد.'
+ render()
 }
 $('next').onclick=()=>{
+ if(done()&&s.session)return nextQuestion()
  if(done())return s.mode?start(s.c,(s.l+1)%course().lines.length):start(s.c,s.l,1)
  if(!s.mode)return advance()
  if(s.mode===1){hint=s.helped=true;notice='';render()}
+ else reveal()
 }
 $('prev').onclick=()=>jump(Math.max(0,s.p-1))
-$('restart').onclick=()=>start()
+$('restart').onclick=()=>start(s.c,s.l,s.mode,s.partial,s.session)
 $('flip').onclick=()=>{s.flip=!s.flip;render()}
 $('guide').onclick=()=>{s.guide=!s.guide;render()}
 $('line').onchange=e=>start(s.c,+e.target.value)
-$('branch').onclick=()=>{
- const l=line()
- if(!s.c)return jump(['Traxler','Ponziani-Steinitz'].includes(l.group)?8:10)
- let i=0
- while(i<l.moves.length&&course().lines.every(o=>o.moves[i]===l.moves[i]))i++
- jump(i)
-}
+$('branch').onclick=()=>jump(critical())
 $('random').onclick=()=>start(s.c,(s.l+1+Math.floor(Math.random()*(course().lines.length-1)))%course().lines.length)
 tabs.forEach((b,i)=>b.onclick=()=>{if(s.mode!==i)start(s.c,s.l,i)})
 $('moves').onclick=$('story').onclick=e=>{
- const b=e.target.closest('button')
- if(!b||s.mode&&!done())return
- s.mode=0;jump(+b.dataset.step)
+ const b=e.target.closest('[data-step]')
+ if(!b||!b.hasAttribute("data-step")||s.mode&&!done())return
+ s.mode=0;s.session=null;s.partial=false;jump(+b.dataset.step)
  if($('story').contains(b)||e.currentTarget===$('story'))$('board').scrollIntoView({block:'center'})
 }
 const modal=document.querySelector('dialog')
@@ -154,26 +149,5 @@ function openModal(title,html){
 }
 $('close').onclick=()=>modal.close()
 $('home').onclick=()=>window.scrollTo({top:0,behavior:'smooth'})
-$('change').onclick=$('library').onclick=()=>{
- openModal('مكتبة الافتتاحيات',courses.map((c,i)=>{
- const n=c.lines.filter((_,j)=>s.results[i+'-'+j]?.clean).length
- return (i===0?'<h3>مجموعة خاصة</h3>':i===1?'<h3>بالأبيض</h3>':i===6?'<h3>بالأسود</h3>':'')+`<button class="course" data-course="${i}"><span>${c.name}<small>${c.en}</small></span><bdi>${n} / ${c.lines.length}</bdi></button>`
- }).join(''))
-}
-$('stats').onclick=()=>{
- let n=0,total=0,errors=0,review=[]
- courses.forEach((c,i)=>c.lines.forEach((l,j)=>{
- total++
- const r=s.results[i+'-'+j]
- if(r?.clean)n++
- if(r?.wrong){errors+=r.wrong;review.push({i,j,wrong:r.wrong})}
- }))
- openModal('تقدّمي',`<h3>أتقنت ${n} من ${total} مسارًا</h3><p>يُحسب المسار بعد إتمام التدريب أو الاختبار بلا خطأ أو تلميح.</p><h3>أخطاء التدريب والاختبار · ${errors}</h3>`+review.sort((a,b)=>b.wrong-a.wrong).map(({i,j,wrong})=>`<button class="course" data-course="${i}" data-line="${j}">${courses[i].name} · ${courses[i].lines[j].name}<span>${wrong}</span></button>`).join('')+'<p>تظهر هنا المسارات التي أخطأت فيها لتعيد التدريب عليها.</p>')
-}
-$('content').onclick=e=>{
- const b=e.target.closest('[data-course]')
- if(!b)return
- modal.close();start(+b.dataset.course,+b.dataset.line||0,b.dataset.line?1:0);window.scrollTo(0,0)
-}
 $('help').onclick=()=>openModal('كيف تتعلّم؟','<h3>١ · تعلّم</h3><p>اقرأ الفكرة واتبع السهم. اضغط على رمز النقلة لترى الوضع قبلها، أو استخدم السابق والتالي. زر السهم الدائري يعيدك للبداية.</p><h3>٢ · تدرّب</h3><p>اختر القطعة ثم وجهتها. للتبييت حرّك الملك مربعين. إذا نسيت النقلة، اطلب تلميحًا.</p><h3>٣ · اختبر نفسك</h3><p>العب المسار من الذاكرة دون تلميحات. قد تكون هناك نقلات أخرى سليمة خارج هذا المسار.</p><h3>رموز الشطرنج</h3><p dir="rtl">K ملك · Q وزير · R رخ · B فيل · N حصان · × أخذ · + كش · # مات · O-O تبييت قصير</p><p>النقلات بالاستعانة بـ <a href="https://github.com/lichess-org/chess-openings">Lichess</a>، والقطع من Cburnett وRfc1394 بتعديل shaack وفق <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>')
-render()
+
